@@ -7,9 +7,9 @@
 | Client | Principia Advisory |
 | Prepared by | James Stock, Head of Operations, Pro Drive |
 | Client stakeholders | Catherine Greene (Specialist Advisor); Tom Needham-Bennett (Director of Operations) |
-| Version | 1.0 approved (updated 18 December 2026 after written sign-off and questionnaire workbook) |
-| Sources | Proposal of 23 October 2026; email exchange of 23 to 27 October 2026; requirements meeting of 16 December 2026; Tom Needham-Bennett sign-off email and [`Skills & conflicts questionnaires.xlsx`](../inputs/Skills%20&%20conflicts%20questionnaires.xlsx) of 18 December 2026; James Stock reply email of 18 December 2026 |
-| Status | Approved for build (3 minor open replies do not block build) |
+| Version | 1.1 approved (updated 18 December 2026 after Tom Needham-Bennett's inline email reply) |
+| Sources | Proposal of 23 October 2026; email exchange of 23 to 27 October 2026; requirements meeting of 16 December 2026; Tom Needham-Bennett sign-off email and [`Skills & conflicts questionnaires.xlsx`](../inputs/Skills%20&%20conflicts%20questionnaires.xlsx) of 18 December 2026; James Stock reply and Tom Needham-Bennett inline reply of 18 December 2026 |
+| Status | Approved for build (1 minor clarification: confirm whether seniority question is dropped) |
 
 ## 1. Purpose
 
@@ -35,7 +35,7 @@ The skills matrix and conflicts register are different things with different upd
 
 ### Non-goals for this release
 
-- The monthly availability and project summary email (see section 9, later phases).
+- Including upcoming work or booked project data in the monthly availability email (deferred to later in Q1; see section 9).
 - Matching staff to upcoming projects, or drawing project data from other systems.
 - A built dashboard or Power BI report. Principia will build its own Excel pivot dashboards from exports.
 - The optional Copilot chat route for updating records.
@@ -46,7 +46,7 @@ The skills matrix and conflicts register are different things with different upd
 | User group | What they can do |
 | --- | --- |
 | Staff (about 50) | Open both forms in Teams or browser; see and update only their own skills and conflicts entries; cannot delete entries |
-| Designated reviewers (two or three people) | `Full Control` on the lists: view everyone's records, filter active vs historic conflicts, export static CSV copies, and permanently delete entries entered in error or past retention |
+| Designated reviewers (initial: 2) | **Tom Needham-Bennett** (Operations Director) and **Clive Garfield** (CEO). `Full Control` on the lists: view everyone's records, filter active vs historic conflicts, export static CSV copies, and permanently delete entries entered in error or past retention. More people can be added later. |
 | Skills-only reviewer (optional) | View `Skills Answers` and `Skills Questions` but not `Conflicts of Interest`, if Principia decides someone allocating work needs this |
 | Test users (Catherine Greene and Tom Needham-Bennett) | Reviewer-level access to both forms and lists during Stage 1 testing so they can enter, edit, and clear test entries |
 | Pro Drive and dedicated service account | Own and maintain the app, lists, and any optional flow, alongside named Principia co-owners |
@@ -64,9 +64,11 @@ The solution uses standard Microsoft 365 services:
    - `Skills Answers` (tall table: one row per person per answered question, keyed internally on an indexed `UserKey` column).
    - `Conflicts of Interest` (one row per person per declared organisation, plus a single `Nothing to declare` row when a person has no current outside organisation).
 4. **Authorised reviewers** use locked SharePoint views and **Export to CSV** to download static copies (never `Export to Excel`, which creates a live `query.iqy` connection file).
-5. **Optional Power Automate flow (FR-16 only):** Standard-connector scheduled flow to remind staff whose entries are stale, built only if Tom confirms it is wanted in v1.
+5. **Two scheduled Power Automate flows (FR-16 and FR-17):** Standard-connector scheduled flows owned by the dedicated service account (requiring a licensed mailbox on the service account or a permitted shared `From` address):
+   - **1st of the month availability summary (FR-17):** Emails each staff member their currently recorded availability (`SK-42`, `SK-43`, `SK-44`) with a link to update if anything has changed (no project/booking data in v1).
+   - **3-month stale-entry reminder (FR-16):** Emails staff whose latest edit was 90+ days ago asking them to check their record is still accurate, with de-duplication so staff are not emailed repeatedly once overdue.
 
-To prevent inherited apps from becoming uneditable when a staff member leaves, the dedicated service account owns the app, lists, and any flow, with named Principia staff added as co-owners.
+To prevent inherited apps from becoming uneditable when a staff member leaves, the dedicated service account owns the app, lists, and flows, with **Tom Needham-Bennett** and **Clive Garfield** added as co-owners.
 
 ## 6. Functional requirements
 
@@ -89,7 +91,9 @@ Priority uses Must (required for release), Should (expected in this release), an
 | FR-13 | Reviewers can export static copies of both lists with fixed column headings every time | Must | Use **Export to CSV** from locked views; Conflicts defaults to `Active Conflicts` (`Status <> Ended`) plus an `All / Historic Conflicts` view |
 | FR-14 | **Skills** exports identify staff by `Name` only (no email or company columns). **Conflicts** exports include both `Name` and `Principia email` (auto-filled from M365 sign-in) | Must | Updated 18 Dec per James Stock & Conflicts tab |
 | FR-15 | Questions can be added, edited, reordered, or retired after testing without rebuilding the app or flow (for existing answer types) | Must | Driven by `Skills Questions` SharePoint list |
-| FR-16 | Send an automated reminder to anyone whose entry has not been updated within a set period | Could | Awaiting Tom's confirmation on v1 vs later and interval |
+| FR-16 | Send an automated reminder email when a person has not edited their availability/entry for 3 months (90 days), asking them to check it is still accurate (with deduplication so no repeat spam) | Should | Confirmed by Tom 18 Dec (included in v1; clarify whether Conflicts is included alongside availability) |
+| FR-17 | Send an automated email on the 1st of each month summarising each person's currently recorded availability (`SK-42`, `SK-43`, `SK-44`) and asking them to update if anything has changed | Should | Added 18 Dec per Tom (availability only; booked projects/upcoming work deferred to later in Q1) |
+| FR-18 | Display a visibility notice on the app explaining who can view responses: *"Please note, other than yourself the only other people who will have visibility to your responses are the Operations Director, Tom Needham-Bennett, and the CEO, Clive Garfield."* | Must | Added 18 Dec per Tom; shown on Home and both forms (update text if more reviewers are added; check whether to mention IT support) |
 
 ## 7. Data model and reporting
 
@@ -193,7 +197,7 @@ Tom returns on 4 January 2027. James is working until 24 December and from 26 De
 
 ### Later phases (not in this release)
 
-- Monthly email summarising each person's recorded availability and projects, with links to update the skills matrix or conflicts register.
+- Adding upcoming work and booked project data to the 1st-of-the-month availability email (later in Q1, once a project data source is agreed).
 - AI-assisted matching of people to upcoming projects, and sharing upcoming project opportunities with the network.
 - Optional Copilot chat for updating records, subject to a licence check.
 - A dashboard or Power BI report, if required.
@@ -227,12 +231,11 @@ Tom returns on 4 January 2027. James is working until 24 December and from 26 De
 
 ### Still awaiting from Principia (none block starting the build)
 
-- **Seniority question:** Confirm whether to omit for now or send wording/options.
-- **Service account co-owner(s):** Confirm who at Principia will be co-owner alongside the dedicated service account.
-- **Stale-entry reminder (FR-16):** Confirm whether wanted in v1 or later, and after how many months.
-- **Q12 (`SK-12`) format:** Confirm `Yes / No + details` is fine (unless they want to keep `Would like to learn`).
+- **Seniority question:** Tom replied with the visibility notice under this bullet (now FR-18) rather than a seniority question. Confirm whether to omit seniority for now or send wording/options.
+- **3-month reminder scope (FR-16):** Confirm whether the 3-month reminder checks availability/skills only or also conflicts of interest.
+- **Visibility notice wording (FR-18):** Confirm whether to add a short phrase noting IT support access for maintaining the system (plus note that Catherine has Stage 1 test access only).
 - **Principia's Excel pivot workbook:** Needed for Stage 1 CSV refresh check.
-- **Final access group names:** Reviewer group (2 to 3 people) and whether anyone needs Skills-only access (after Stage 1).
+- **Skills-only reviewer (optional):** Confirm whether anyone beyond Tom and Clive needs Skills-only access (after Stage 1).
 - **Internal retention rule:** Confirm how long staff skills and ended conflict records should be kept.
 
 ### Risks
@@ -262,3 +265,4 @@ Build and verify via code/CLI against Principia's tenant wherever possible, rath
 | --- | --- | --- |
 | 0.1 | 16 Dec 2026 | Draft PRD following requirements meeting with Catherine Greene and Tom Needham-Bennett |
 | 1.0 | 18 Dec 2026 | Approved for build after Tom's written sign-off and questionnaire workbook. Switched to 3-list design (`Skills Questions`, `Skills Answers`, `Conflicts of Interest`); updated FR-14 to keep `Principia email` on Conflicts (auto-filled); adopted native SharePoint item-level permissions (`Contribute` minus `Delete Items`) with direct Power Apps patching; added `+ Add another organisation` pattern (FR-08) and filtered `Active Conflicts` vs `All Conflicts` views (FR-09/FR-13); added `Would like to learn` wording, 9-section paging, 2,200-row delegation indexing, and 3 minor typo cleanups. |
+| 1.1 | 18 Dec 2026 | Incorporated Tom's inline reply: named **Tom Needham-Bennett** and **Clive Garfield** as service account co-owners and initial reviewers; added visibility notice (FR-18); promoted 3-month stale-entry reminder (FR-16) and lightweight 1st-of-month availability-only email (FR-17, no project data yet) into v1 (standard connectors only, ~2 to 3 hrs added inside T&M); closed `SK-12` (`Yes / No + details`) with no objection. Left seniority question as a 1-line confirmation since Tom pasted the visibility notice in its place. |

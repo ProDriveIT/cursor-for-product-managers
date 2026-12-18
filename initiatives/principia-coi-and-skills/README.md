@@ -1,11 +1,11 @@
 # Principia skills matrix and conflicts of interest register
 
-**Status:** PRD v1.0 approved (18 Dec 2026) · Ready to build  
+**Status:** PRD v1.1 approved (18 Dec 2026) · Ready to build  
 **Timeline:** Approved 18 Dec 2026 · Build by **Monday 11 January 2027** · Stage 1 testing from 11 Jan · Stage 2 testing week following  
 **Owner:** James Stock (Head of Operations, Pro Drive)  
-**Client stakeholders:** Catherine Greene (Specialist Advisor); Tom Needham-Bennett (Director of Operations, operational owner; replaced Vikki Barron)  
-**Commercial terms:** Time and materials at £115/hr ex VAT (expected under 3 working days); **approved in writing by Tom Needham-Bennett on 18 December 2026**  
-**Working PRD:** [`prd/prd-skills-matrix-and-coi-register.md`](./prd/prd-skills-matrix-and-coi-register.md) (v1.0 approved, 18 December 2026)  
+**Client stakeholders:** Tom Needham-Bennett (Director of Operations, operational owner / co-owner / reviewer); Clive Garfield (CEO, co-owner / reviewer); Catherine Greene (Specialist Advisor, Stage 1 tester)  
+**Commercial terms:** Time and materials at £115/hr ex VAT (expected under 3 working days; 2 lightweight email flows added 18 Dec inside T&M); **approved in writing by Tom Needham-Bennett on 18 December 2026**  
+**Working PRD:** [`prd/prd-skills-matrix-and-coi-register.md`](./prd/prd-skills-matrix-and-coi-register.md) (v1.1 approved, 18 December 2026)  
 **Parsed questionnaires:** [`inputs/questionnaires-2026-12-18.md`](./inputs/questionnaires-2026-12-18.md) · [`inputs/Skills & conflicts questionnaires.xlsx`](./inputs/Skills%20&%20conflicts%20questionnaires.xlsx)  
 **Current assumptions:** [`assumptions/assumptions-principia-registers-v4.md`](./assumptions/assumptions-principia-registers-v4.md)  
 **Task breakdown:** [`tasks/tasks-skills-matrix-and-coi-register.md`](./tasks/tasks-skills-matrix-and-coi-register.md) (Phase 2 expanded; ready to execute)  
@@ -29,12 +29,12 @@ This is billable professional services delivery for an existing managed client. 
 - [x] Meeting snapshot recorded ([`snapshot-requirements-meeting-2026-12-16.md`](./user-interviews/snapshots/snapshot-requirements-meeting-2026-12-16.md))
 - [x] Approval ticket raised, T&M terms (£115/hr) and 11 Jan 2027 target signed off by Tom (18 December 2026)
 - [x] Final 44-question Skills + 12-field Conflicts workbook archived and parsed ([`inputs/questionnaires-2026-12-18.md`](./inputs/questionnaires-2026-12-18.md))
-- [x] PRD promoted to v1.0 approved ([`prd-skills-matrix-and-coi-register.md`](./prd/prd-skills-matrix-and-coi-register.md))
+- [x] PRD promoted to v1.1 approved (incl. Tom & Clive as co-owners/reviewers, visibility notice FR-18, and 2 email flows FR-16/FR-17) ([`prd-skills-matrix-and-coi-register.md`](./prd/prd-skills-matrix-and-coi-register.md))
 - [x] Assumptions updated to v4 with 3 LoFA test cards ([`assumptions-principia-registers-v4.md`](./assumptions/assumptions-principia-registers-v4.md))
 - [x] Phase 2 atomic sub-tasks expanded ([`tasks-skills-matrix-and-coi-register.md`](./tasks/tasks-skills-matrix-and-coi-register.md))
 - [ ] Design brief (`/create-design-brief`) - **Skipped** (18 Dec 2026; prototype + PRD schema cover the 4 canvas screens)
 - [ ] Run Task 0.0 & 2.0: verify `m365` / `pac`, check spare licences & CA, provision 3 SharePoint lists + permissions + seed 44 questions **<- next**
-- [ ] Record Tom's 3 minor replies when received (seniority question, co-owner name, FR-16 reminder)
+- [ ] Confirm 3 tiny follow-ups with Tom (whether seniority question is dropped, FR-16 reminder scope, IT-support wording in visibility notice)
 - [ ] Build Power Apps canvas app (4 screens, 9-section paged `My Skills`) and publish to Teams (by 11 Jan 2027)
 - [ ] Pass Test Card 1 (A1 privacy + non-delete), Standard licence check (A4), and 0 delegation warnings (A8)
 - [ ] Stage 1 testing with Catherine and Tom + Test Card 2 (A2 CSV pivot workbook refresh + multi-select check)
@@ -52,7 +52,7 @@ Selected from the 20 skills and 3 subagents in `cursor-for-product-managers` for
 | 2 | Opportunities and solutions | `/create-opportunities`, `/generate-solutions` | Done (Oct) | Locked design: 3 SharePoint lists + Power Apps canvas in Teams + native item-level permissions |
 | 3 | Working mock-up | `/build-prototype` | Done (Oct) | `prototype/mock-up.html` and 4 screenshots already shared with Catherine |
 | 4 | Stakeholder capture | `/create-interview-snapshots` | Done (16 Dec) + **Later (Jan)** | 16 Dec meeting logged; re-run for Stage 1 and Stage 2 tester sessions |
-| 5 | Product requirements | `/create-prd` | **Done (v1.0, 18 Dec)** | Approved baseline; minor updates only if Tom replies with seniority/FR-16 |
+| 5 | Product requirements | `/create-prd` | **Done (v1.1, 18 Dec)** | Approved baseline; minor edit only if Tom adds a seniority question |
 | 6 | Assumptions and test cards | `/identify-test-assumptions` | **Done (v4, 18 Dec)** | Gate build and rollout on LoFA 1 (privacy/non-delete), LoFA 2 (CSV pivot/multi-select), LoFA 3 (Stage 2 completion) |
 | 7 | Minimal design brief | `/create-design-brief` | **Skipped (18 Dec)** | Existing prototype + PRD schema cover the 4 Power Apps screens |
 | 8 | Task breakdown | `/generate-tasks` | **Done (Phase 2, 18 Dec)** | Atomic CLI-first build and test sub-tasks ready to execute |
@@ -86,12 +86,12 @@ Selected from the 20 skills and 3 subagents in `cursor-for-product-managers` for
 - **[design/](./design/)** - Skipped for v1
 - **[prototype/](./prototype/)** - HTML mock-up (`mock-up.html`) and 4 screen PNGs sent to Catherine
 - **[product-analytics/](./product-analytics/)** - Not used for v1
-- **[prd/](./prd/)** - Current PRD v1.0, October decision records (`v0` to `v3`), October proposal, and Catherine reply
+- **[prd/](./prd/)** - Current PRD v1.1, October decision records (`v0` to `v3`), October proposal, and Catherine reply
 - **[tasks/](./tasks/)** - Implementation task list (`/generate-tasks`, Phase 2 expanded)
 
 ## Quick links
 
-- [Approved PRD v1.0 (18 Dec 2026)](./prd/prd-skills-matrix-and-coi-register.md)
+- [Approved PRD v1.1 (18 Dec 2026)](./prd/prd-skills-matrix-and-coi-register.md)
 - [Parsed questionnaires (18 Dec 2026)](./inputs/questionnaires-2026-12-18.md)
 - [Assumptions and test cards v4](./assumptions/assumptions-principia-registers-v4.md)
 - [Task list (Phase 2 expanded)](./tasks/tasks-skills-matrix-and-coi-register.md)
