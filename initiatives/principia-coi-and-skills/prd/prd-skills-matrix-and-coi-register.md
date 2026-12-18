@@ -7,30 +7,31 @@
 | Client | Principia Advisory |
 | Prepared by | James Stock, Head of Operations, Pro Drive |
 | Client stakeholders | Catherine Greene (Specialist Advisor); Tom Needham-Bennett (Director of Operations) |
-| Version | 0.1 draft, following the requirements meeting on 16 December 2026 |
-| Sources | Proposal of 23 October 2026; email exchange of 23 to 27 October 2026; requirements meeting of 16 December 2026 |
-| Status | For Principia review |
+| Version | 1.0 approved (updated 18 December 2026 after written sign-off and questionnaire workbook) |
+| Sources | Proposal of 23 October 2026; email exchange of 23 to 27 October 2026; requirements meeting of 16 December 2026; Tom Needham-Bennett sign-off email and [`Skills & conflicts questionnaires.xlsx`](../inputs/Skills%20&%20conflicts%20questionnaires.xlsx) of 18 December 2026; James Stock reply email of 18 December 2026 |
+| Status | Approved for build (3 minor open replies do not block build) |
 
 ## 1. Purpose
 
-This document records what Pro Drive will build for Principia Advisory and how success will be judged. It brings together the October proposal, the follow-up questions answered by email, and the decisions made at the requirements meeting on 16 December 2026 with Catherine Greene and Tom Needham-Bennett. Tom has taken over as Director of Operations from Vikki Barron and is now the operational owner on the Principia side.
+This document records what Pro Drive will build for Principia Advisory and how success will be judged. It brings together the October proposal, the follow-up email exchange, the requirements meeting on 16 December 2026 with Catherine Greene and Tom Needham-Bennett, and the approved questionnaire workbook received on 18 December 2026. Tom has taken over as Director of Operations from Vikki Barron and is the operational owner on the Principia side.
 
-Where the meeting changed or refined the October proposal, this document reflects the meeting. Points still to be confirmed are listed in section 12.
+Where Tom's 18 December email and questionnaire workbook refined the 16 December draft, this document reflects those updates. Parsed question wording is in [`../inputs/questionnaires-2026-12-18.md`](../inputs/questionnaires-2026-12-18.md). Remaining open items are in section 12.
 
 ## 2. Background and problem
 
 Principia needs one place, inside the Microsoft 365 environment it already uses, where around 50 staff can record their skills and declare outside interests or potential conflicts. A standard Microsoft Form is not suitable because every submission becomes a new response: a correction creates a second row, and someone at Principia would have to find and delete the old one each time. Staff need to open the entry they already have and update it.
 
-The skills matrix and conflicts register are different things with different update frequencies. Someone who simply needs to record an additional company they work for should not have to go through the whole skills questionnaire.
+The skills matrix and conflicts register are different things with different update frequencies. Someone who needs to record an additional organisation they work for should not have to go through the whole 44-question skills questionnaire.
 
 ## 3. Goals and non-goals
 
 ### Goals
 
-- Give staff two simple forms in Microsoft Teams, one for skills and one for conflicts of interest, that open their existing entries and save changes back to them.
-- Store the records securely in SharePoint lists within Principia's own Microsoft 365 tenant, with access limited to the people who need it.
-- Produce data in a consistent shape that Principia can export to Excel for pivot-table dashboards without cleaning, and that can be queried with Copilot.
-- Deliver a working build for Principia testing by 11 January 2027, using no new Microsoft subscription for the core solution.
+- Give staff two simple forms in Microsoft Teams (and web browser), one for skills and one for conflicts of interest, that open their existing entries and save changes back to them.
+- Store the records securely in SharePoint lists within Principia's own Microsoft 365 tenant, with access enforced by native list permissions.
+- Produce data in a consistent, static shape that Principia can export to CSV/Excel for pivot-table dashboards without cleaning, and that can be queried with Copilot.
+- Keep default conflicts outputs free of expired entries while preserving an audit trail of ended declarations.
+- Deliver a working build for Principia testing by **Monday 11 January 2027**, using no new per-user Microsoft subscription for the core solution.
 
 ### Non-goals for this release
 
@@ -38,161 +39,226 @@ The skills matrix and conflicts register are different things with different upd
 - Matching staff to upcoming projects, or drawing project data from other systems.
 - A built dashboard or Power BI report. Principia will build its own Excel pivot dashboards from exports.
 - The optional Copilot chat route for updating records.
-- A live link between the records and Excel.
+- A live link between the records and Excel (such as SharePoint's connected `query.iqy` export).
 
 ## 4. Users and access
 
 | User group | What they can do |
 | --- | --- |
-| Staff (about 50) | Open both forms in Teams, see and update only their own skills and conflicts entries |
-| Designated reviewers (two or three people) | View everyone's records, one person at a time, and export to Excel |
-| Skills-only reviewer (optional) | View skills but not outside interests, if Principia decides someone allocating work needs this |
-| Test users (Catherine Greene and Tom Needham-Bennett) | Full access to both the forms and the lists during build and first-stage testing |
-| Pro Drive and service account | Own and maintain the app, flow and lists |
+| Staff (about 50) | Open both forms in Teams or browser; see and update only their own skills and conflicts entries; cannot delete entries |
+| Designated reviewers (two or three people) | `Full Control` on the lists: view everyone's records, filter active vs historic conflicts, export static CSV copies, and permanently delete entries entered in error or past retention |
+| Skills-only reviewer (optional) | View `Skills Answers` and `Skills Questions` but not `Conflicts of Interest`, if Principia decides someone allocating work needs this |
+| Test users (Catherine Greene and Tom Needham-Bennett) | Reviewer-level access to both forms and lists during Stage 1 testing so they can enter, edit, and clear test entries |
+| Pro Drive and dedicated service account | Own and maintain the app, lists, and any optional flow, alongside named Principia co-owners |
 
-Access will be managed as two groups: people who can fill out the forms, and people who can view the answers. Principia will confirm the names for each group after first-stage testing. The reviewer group can see outside interests, so it should stay small.
+Access is managed through two security groups: people who can fill out the forms (Staff), and people who can view all answers (Reviewers), plus an optional Skills-only group. Principia will confirm the final group members after Stage 1 testing. Keep the Reviewer group small because it can see outside interests.
 
 ## 5. Solution overview
 
-The solution uses Microsoft 365 services Principia already licenses:
+The solution uses standard Microsoft 365 services:
 
-1. A Power Apps app, published in Microsoft Teams, presents a home screen with two choices: My Skills and My Conflicts of Interest. It can also be reached in a web browser.
-2. When a person saves a form, a Power Automate flow takes the input and either updates their existing entry or creates a new one.
-3. Two SharePoint lists hold the records: one for skills and one for outside interests.
-4. Authorised reviewers view the lists and download an Excel copy when they need a complete pack.
+1. A **Power Apps canvas app**, published in Microsoft Teams (and reachable by web browser), opens to a home screen with two choices: **My Skills** and **My Conflicts of Interest**, plus a **Reviewer view** visible only to reviewers.
+2. **Power Apps patches directly to SharePoint as the signed-in user** using the standard SharePoint connector (no owner-connection flow is required for saving). Native SharePoint **item-level permissions** restrict staff to reading and editing only items they created, paired with a custom permission level (`Contribute` minus `Delete Items`, no Share). Reviewers hold `Full Control` and see all rows automatically.
+3. **Three SharePoint lists** hold the configuration and records:
+   - `Skills Questions` (catalogue list defining the 44 questions, 9 sections, order, answer types, options, and active flag).
+   - `Skills Answers` (tall table: one row per person per answered question, keyed internally on an indexed `UserKey` column).
+   - `Conflicts of Interest` (one row per person per declared organisation, plus a single `Nothing to declare` row when a person has no current outside organisation).
+4. **Authorised reviewers** use locked SharePoint views and **Export to CSV** to download static copies (never `Export to Excel`, which creates a live `query.iqy` connection file).
+5. **Optional Power Automate flow (FR-16 only):** Standard-connector scheduled flow to remind staff whose entries are stale, built only if Tom confirms it is wanted in v1.
 
-To avoid the ownership problem Tom described, where inherited forms and flows cannot be edited once the original owner leaves, the app, flow and lists will be owned by a dedicated service account, with named Principia staff added as co-owners.
+To prevent inherited apps from becoming uneditable when a staff member leaves, the dedicated service account owns the app, lists, and any flow, with named Principia staff added as co-owners.
 
 ## 6. Functional requirements
 
-Priority uses Must (required for release), Should (expected in this release) and Could (included if time allows, otherwise a later phase).
+Priority uses Must (required for release), Should (expected in this release), and Could (included if time allows, otherwise a later phase).
 
-| ID | Requirement | Priority |
+| ID | Requirement | Priority | Notes (v1.0) |
+| --- | --- | --- | --- |
+| FR-01 | Provide two separate forms: a skills matrix form and a conflicts of interest form | Must | Confirmed |
+| FR-02 | Make both forms available as an app in Microsoft Teams, and by web browser | Must | Confirmed |
+| FR-03 | When a person opens a form, show their existing answers so they can edit rather than re-enter | Must | Confirmed |
+| FR-04 | Saving an edit updates the existing entry and never creates a duplicate | Must | Matched on internal `UserKey` + `QuestionKey` (Skills) or SharePoint item ID (Conflicts) |
+| FR-05 | Support free text, multi-select dropdown/combo box, number (1 to 5), date picker, and choice fields | Must | Exact formats from 18 Dec workbook (44 skills + 12 conflicts fields) |
+| FR-06 | Support combined questions with a conditional details box when the answer is `Yes` | Must | Skills: `Yes / No / Would like to learn` (and `Yes / No` on `SK-12`). Conflicts: `Yes / No / Don't know` |
+| FR-07 | Populate dropdowns such as sectors (18), regions (9), and months (12) from Principia's supplied lists | Must | Seeded into `Skills Questions` (`SK-23`, `SK-39`, `SK-43`, `SK-44`) |
+| FR-08 | Each outside organisation is its own entry; a correction updates it, and staff can click `+ Add another organisation` with no fixed cap | Must | Confirmed with Tom 18 Dec |
+| FR-09 | When a conflict expires, staff mark it as `Ended` (optional `Date ended`); staff cannot delete it. Reviewers (`Full Control`) can permanently delete errored entries or entries past retention | Must | Confirmed with Tom 18 Dec |
+| FR-10 | Staff with no current outside organisation select `No` on the gate question to confirm `Nothing to declare` and refresh the review date; the option is hidden when a `Current` entry exists | Must | Confirmed |
+| FR-11 | Staff can see and edit only their own records; reviewers can see everyone's records | Must | Enforced via native SharePoint item-level permissions + `Contribute` minus `Delete Items` |
+| FR-12 | Reviewers can view one person's skills and interests together | Should | Reviewer screen in app (and/or grouped SharePoint views) |
+| FR-13 | Reviewers can export static copies of both lists with fixed column headings every time | Must | Use **Export to CSV** from locked views; Conflicts defaults to `Active Conflicts` (`Status <> Ended`) plus an `All / Historic Conflicts` view |
+| FR-14 | **Skills** exports identify staff by `Name` only (no email or company columns). **Conflicts** exports include both `Name` and `Principia email` (auto-filled from M365 sign-in) | Must | Updated 18 Dec per James Stock & Conflicts tab |
+| FR-15 | Questions can be added, edited, reordered, or retired after testing without rebuilding the app or flow (for existing answer types) | Must | Driven by `Skills Questions` SharePoint list |
+| FR-16 | Send an automated reminder to anyone whose entry has not been updated within a set period | Could | Awaiting Tom's confirmation on v1 vs later and interval |
+
+## 7. Data model and reporting
+
+Principia's 18 December `Skill questionnaire` tab is laid out wide (44 columns across). Storing and exporting Skills wide would create 73+ columns (once conditional details fields are added) and break FR-15 and pivot-table stability whenever a question changes. As confirmed in the 18 December email, Skills is stored and exported **tall** (one row per answer), while Conflicts is stored and exported **one row per organisation**.
+
+### List 1: `Skills Questions` (catalogue)
+
+Read-only to Staff; editable by Reviewers / service account.
+
+| Column | Type | Notes |
 | --- | --- | --- |
-| FR-01 | Provide two separate forms: a skills matrix form and a conflicts of interest form | Must |
-| FR-02 | Make both forms available as an app in Microsoft Teams, and by web browser | Must |
-| FR-03 | When a person opens a form, show their existing answers so they can edit rather than re-enter | Must |
-| FR-04 | Saving an edit updates the existing entry and never creates a duplicate | Must |
-| FR-05 | Support dropdown, free text, yes/no, tick box and date or month picker fields | Must |
-| FR-06 | Support combined questions, for example "Do you have experience working with X?" (No, Would like to, Yes), with a details box when the answer is Yes | Must |
-| FR-07 | Populate dropdowns such as sector from lists Principia supplies; lists are not sourced automatically | Must |
-| FR-08 | Each outside interest is its own entry; a correction updates it and a genuinely new interest creates a new entry | Must |
-| FR-09 | When an interest ends, staff mark it as ended; the entry stays in the record and cannot be deleted by the employee | Must |
-| FR-10 | Staff with no current interest can confirm "nothing to declare" and refresh the review date; the option is hidden when a current interest exists | Must |
-| FR-11 | Staff can see only their own records; reviewers can see everyone's records | Must |
-| FR-12 | Reviewers can view one person's skills and interests together | Should |
-| FR-13 | Reviewers can export both lists to Excel with fixed column headings every time | Must |
-| FR-14 | Records identify staff by name only; no email or company columns in the list or export | Must |
-| FR-15 | Questions can be added or removed after testing without rebuilding the solution | Must |
-| FR-16 | Send an automated reminder to anyone whose entry has not been updated within a set period | Could |
+| `QuestionKey` (`Title`) | Single line of text (indexed, unique) | `SK-01` to `SK-44` |
+| `Section` | Single line of text or Choice | One of the 9 sections |
+| `SortOrder` | Number | Display order within the form |
+| `QuestionText` | Multiple lines of text (plain) | Exact question wording (with 3 typos cleaned up) |
+| `AnswerType` | Choice | `YNW_Details`, `YN_Details`, `Text`, `MultiSelect`, `Number_1_5` |
+| `Options` | Multiple lines of text (plain) | Newline-separated options for `MultiSelect` (Sectors 18, Regions 9, Months 12) |
+| `Active` | Yes/No | Toggle off to retire a question without losing historic answers |
 
-## 7. Data and reporting
+### List 2: `Skills Answers` (tall)
 
-The list layout will follow Principia's own spreadsheet mock-up, which Tom confirmed already exists. Each row is keyed on the person's name followed by the questions and answers. Unless the mock-up says otherwise, the Excel export will use the structure agreed by email in October:
+Native item-level permissions: users read and edit only their own items. Staff role: `Contribute` minus `Delete Items`.
 
-| Export sheet | Columns | Shape |
-| --- | --- | --- |
-| Skills | Name, Question, Answer, Details, Last updated | One row per answer; a new question adds rows without changing the sheet's shape |
-| Interests | Name, Company, Role, Status, Last updated, Notes | One row per company |
+| Column | Type | Indexed? | Exported? | Notes |
+| --- | --- | --- | --- | --- |
+| `AnswerKey` (`Title`) | Single line of text (unique) | Yes | No | Lowercase `{UserKey}|{QuestionKey}` to block duplicates at the list layer |
+| `UserKey` | Single line of text | **Yes** | No | Lowercase signed-in UPN/email for delegable `=` filtering (50 x 44 = 2,200 rows exceeds Power Apps' 2,000-row limit) |
+| `StaffName` | Single line of text | No | **Yes** (as `Name`) | Auto-filled `User().FullName` |
+| `QuestionKey` | Single line of text | Yes | No | Matches `Skills Questions.QuestionKey` |
+| `Section` | Single line of text | No | **Yes** | Copied from `Skills Questions` for pivot slicing |
+| `Question` | Multiple lines of text (plain) | No | **Yes** | Copied from `Skills Questions` (plain note so long prompts like `SK-13` do not truncate at 255 chars) |
+| `Answer` | Multiple lines of text (plain) | No | **Yes** | Selected choice, number, text, or semicolon-joined multi-select |
+| `Details` | Multiple lines of text (plain) | No | **Yes** | Filled only when `Answer = Yes` on `YNW_Details` / `YN_Details` |
+| `LastUpdated` | Date and time | No | **Yes** (as `Last updated`) | Stamped on save |
 
-The export is a copy, not a live link. Editing the downloaded file does not change the records, and the records do not change the file until someone downloads a fresh copy. Because headings stay fixed, Principia can paste each sheet onto a data tab and refresh its pivot tables without cleaning the columns. Pro Drive will check the export against Principia's pivot workbook during testing.
+*Note on multi-select pivoting:* Check `SK-23` (Sectors), `SK-39` (Regions), `SK-43`, and `SK-44` (Months) against Principia's pivot workbook in Stage 1. Default is semicolon-joined values in `Answer` (1 row per question); if Principia's pivots need individual slicer items, split those 4 questions into 1 row per selected option.
 
-Because the records live in SharePoint lists, Principia can also query them with Copilot (for example, "who has experience in this sector?") or connect them to other reporting later.
+*Note on `Question` column length:* `SK-13` (Stakeholder management) is 275 characters. Use a plain multiple-lines-of-text column for `Question` so nothing truncates at SharePoint's 255-character single-line limit.
+
+### List 3: `Conflicts of Interest` (one row per organisation)
+
+Native item-level permissions: users read and edit only their own items. Staff role: `Contribute` minus `Delete Items`.
+
+| Column | Type | Indexed? | Exported? | Notes |
+| --- | --- | --- | --- | --- |
+| `Title` | Single line of text | No | **Yes** (as `Organisation`) | Organisation name, or `Nothing to declare` |
+| `UserKey` | Single line of text | **Yes** | No | Lowercase signed-in UPN/email for delegable `=` filtering |
+| `StaffName` | Single line of text | No | **Yes** (as `Name`) | Auto-filled `User().FullName` |
+| `PrincipiaEmail` | Single line of text | No | **Yes** (as `Principia email`) | Auto-filled `User().Email` (kept per 18 Dec decision) |
+| `Status` | Choice | Yes | **Yes** | `Current`, `Ended`, `Nothing to declare` |
+| `DateEnded` | Date | No | **Yes** (as `Date ended`) | Optional; set when marked `Ended` |
+| `OrganisationType` | Multiple lines of text (plain) | No | **Yes** (as `Type of organisation`) | Sector, type of business, and location |
+| `RoleAtOrg` | Single line of text | No | **Yes** (as `Role`) | Role at organisation |
+| `DateBegan` | Date | No | **Yes** (as `Date work began`) | Date work began |
+| `ExpectedDuration` | Single line of text | No | **Yes** (as `Expected duration`) | Expected duration |
+| `PeopleInCommon` | Choice | No | **Yes** | `Yes`, `No`, `Don't know` |
+| `PeopleInCommonDetails` | Multiple lines of text (plain) | No | **Yes** | Shown when `PeopleInCommon = Yes` |
+| `SubjectOverlap` | Choice | No | **Yes** | `Yes`, `No`, `Don't know` |
+| `SubjectOverlapDetails` | Multiple lines of text (plain) | No | **Yes** | Shown when `SubjectOverlap = Yes` |
+| `ClientsInCommon` | Choice | No | **Yes** | `Yes`, `No`, `Don't know` |
+| `ClientsInCommonDetails` | Multiple lines of text (plain) | No | **Yes** | Shown when `ClientsInCommon = Yes` |
+| `OtherConflict` | Choice | No | **Yes** | `Yes`, `No`, `Don't know` |
+| `OtherConflictDetails` | Multiple lines of text (plain) | No | **Yes** | Shown when `OtherConflict = Yes` |
+| `LastUpdated` | Date and time | No | **Yes** (as `Last updated`) | Stamped on save |
+
+### Locked reviewer export views (use Export to CSV)
+
+| List | View name | Filter | Columns |
+| --- | --- | --- | --- |
+| `Skills Answers` | `Export - Skills` (default reviewer view) | None (or active questions only) | `Name`, `Section`, `Question`, `Answer`, `Details`, `Last updated` |
+| `Conflicts of Interest` | `Export - Active Conflicts` (default) | `Status` is not equal to `Ended` | `Name`, `Principia email`, `Status`, `Organisation`, `Type of organisation`, `Role`, `Date work began`, `Expected duration`, `PeopleInCommon`, `PeopleInCommonDetails`, `SubjectOverlap`, `SubjectOverlapDetails`, `ClientsInCommon`, `ClientsInCommonDetails`, `OtherConflict`, `OtherConflictDetails`, `Last updated` |
+| `Conflicts of Interest` | `Export - All Conflicts` (historic) | None | Same as above plus `Date ended` |
+
+**Export rule:** Reviewers always use **Export to CSV**, never **Export to Excel**. CSV is a static, unconnected copy that opens in Excel and respects the active view filter. Editing the downloaded file does not change SharePoint.
 
 ## 8. Non-functional requirements
 
 | Area | Requirement |
 | --- | --- |
-| Licensing | No new Microsoft subscription or per-user fee for the core solution. Pro Drive will validate the Power Apps and Power Automate design against Principia's existing licences before build. |
-| Security | Records stay in Principia's Microsoft 365 tenant. Access is enforced through list and app permissions, not only by hiding screens. |
-| Ownership | All components owned by a service account, with Principia co-owners, so the solution survives staff changes. |
-| Usability | Forms should be quick to complete. Principia may remove questions after testing if completion takes too long. |
-| Retention | Follow Principia's internal records policy for staff records, once confirmed. |
-| Maintainability | Adding or removing a question should be a small change to the form and flow. |
+| Licensing | No new per-user subscription for the core solution. Validate the canvas app badge (`Standard`) and every linked flow before release. Check whether Principia already has 1 spare M365 licence (e.g. Business Basic or Premium) for the dedicated service account. |
+| Security | Records stay in Principia's Microsoft 365 tenant. Access is enforced through native SharePoint item-level permissions and a custom `Contribute` minus `Delete Items` role, not only by hiding UI controls. |
+| Ownership | All components owned by the dedicated service account, with named Principia co-owners, so the solution survives staff changes. |
+| Usability | Page `My Skills` by the **9 sections** (1 to 11 questions per page) with a clear progress indicator so staff are not hit with 44 questions on one scrolling screen and ComboBoxes stay responsive. |
+| Delegation and scale | 50 staff x 44 questions = 2,200 rows. Index `UserKey` (and `AnswerKey` unique) and use delegable `=` filters so every user loads only ~44 rows. Enable pagination on `Get items` in any reminder flow. |
+| Retention | Follow Principia's internal records policy for staff records once confirmed. Until then, `Ended` rows remain hidden from the default export view and reviewers can delete entries past retention. |
+| Maintainability | Adding, editing, reordering, or retiring a question uses `Skills Questions` rows with no app or flow rebuild (for existing `AnswerType` values). |
 
 ## 9. Delivery plan and timeline
 
-| Stage | Activity | Who | Target |
-| --- | --- | --- | --- |
-| Inputs | Send final questions and the list mock-up | Principia (Tom and Catherine) | 16 or 17 December 2026 |
-| Approval | Raise ticket; Principia replies to the automated email to confirm | Pro Drive, then Principia | Week of 16 December 2026 |
-| Build | Build app, flow and lists; Pro Drive will start sooner and report early completion if time allows | Pro Drive (James Stock) | By 11 January 2027 |
-| Testing stage 1 | Catherine and Tom enter, edit and delete entries and check how the list populates | Principia | From 11 January 2027 |
-| Testing stage 2 | Engagement leads test (one to five people, including some who may find it harder) | Principia | Week following 11 January 2027 |
-| Refinement | Remove or adjust questions based on feedback | Pro Drive | After stage 2 |
-| Rollout | Open to all staff, then set final access groups | Principia with Pro Drive | Shortly after stage 2 |
+| Stage | Activity | Who | Target | Status |
+| --- | --- | --- | --- | --- |
+| Inputs | Send final questions and spreadsheet mock-up | Principia (Tom and Catherine) | 16 or 17 December 2026 | **Done (18 Dec)** |
+| Approval | Reply to ticket email confirming T&M terms and timeline | Principia (Tom) | Week of 16 December 2026 | **Done (18 Dec)** |
+| Build | Provision SharePoint lists/permissions via CLI, build Power App, publish to Teams, run pre-release checks | Pro Drive (James Stock) | By **11 January 2027** | Ready to start |
+| Testing stage 1 | Catherine and Tom test entry, edit, delete, CSV exports, and pivot workbook refresh | Principia | From 11 January 2027 | Planned |
+| Testing stage 2 | Engagement leads test (1 to 5 people, including some who may find it harder) | Principia | Week following 11 January 2027 | Planned |
+| Refinement | Remove or adjust questions in `Skills Questions` based on feedback | Pro Drive | After stage 2 | Planned |
+| Rollout | Open to all ~50 staff, confirm final access groups, hand over co-ownership | Principia with Pro Drive | Shortly after stage 2 | Planned |
 
-Tom is not back until 4 January 2027 and confirmed there is no need to deliver before then. James is working until 24 December and from 26 December. Adding further test users after stage 1 takes minutes, so stage 2 can begin as soon as Principia signs off stage 1.
+Tom returns on 4 January 2027. James is working until 24 December and from 26 December.
 
 ### Later phases (not in this release)
 
-- A monthly email, for example on the first Monday of the month, summarising each person's recorded availability and projects, with links to update the skills matrix or conflicts register. Project data would need to come from a source outside these forms.
+- Monthly email summarising each person's recorded availability and projects, with links to update the skills matrix or conflicts register.
 - AI-assisted matching of people to upcoming projects, and sharing upcoming project opportunities with the network.
 - Optional Copilot chat for updating records, subject to a licence check.
 - A dashboard or Power BI report, if required.
 
 ## 10. Commercial terms
 
-The work will be charged on a time and materials basis at £115 per hour, excluding VAT. The October proposal estimated two to three working days of setup and testing; James expects the build to take less than three days. Pro Drive will check in at agreed milestones or hour thresholds so Principia can track progress, and time and materials leaves room for iteration after testing.
-
-Pro Drive will raise a ticket, and Principia confirms approval by replying to the automated email. This replaces the signed sign-off and fixed quote described in the October proposal. Tom asked Pro Drive to send the rate details in writing.
+- Time and materials at **£115 per hour, excluding VAT**.
+- October estimate: two to three working days of setup and testing (expected under three days).
+- Pro Drive checks in at agreed milestones or hour thresholds.
+- Approved in writing by Tom Needham-Bennett on 18 December 2026 (replacing the signed fixed quote in the October proposal).
 
 ## 11. Acceptance criteria
 
-- One employee cannot open or view another employee's records.
-- Editing an existing entry updates it; no duplicates are created.
-- Ended interests remain on record and cannot be deleted by staff.
-- "Nothing to declare" appears only when no current interest exists.
-- Catherine and Tom can enter, edit and remove test entries and see the lists update correctly.
-- Excel exports keep the same headings on every download and refresh Principia's pivot tables without cleaning.
-- Stage 2 testers complete both forms successfully and report acceptable completion time.
+- Account B sees **0** of Account A's rows in Teams, browser, direct SharePoint item URL, and SharePoint search.
+- Editing an existing skill or conflict updates it; **0** duplicates are created (and a duplicate `AnswerKey` is blocked at the list layer).
+- Staff can add multiple organisations via `+ Add another organisation` with no fixed cap.
+- Staff can mark an expired conflict as `Ended`, and **0** staff delete attempts succeed (in app or via direct SharePoint URL).
+- `Export - Active Conflicts` excludes `Ended` rows; `Export - All Conflicts` includes them with `Date ended`.
+- `Nothing to declare` appears only when no `Current` entry exists; submitting it stamps `Last updated`.
+- Catherine and Tom (reviewer access) can enter, edit, and permanently delete test entries during Stage 1.
+- `Export to CSV` produces fixed headings on every download, does not create a live link, and refreshes Principia's pivot workbook without cleaning (including after adding/removing 1 test question).
+- Canvas app badge reads `Standard` and every linked flow uses standard connectors only.
+- At least 4 of 5 Stage 2 testers complete both forms and 1 edit with 0 duplicates and report acceptable completion time.
 
-## 12. Dependencies, risks and open questions
+## 12. Dependencies, risks, and open questions
 
-### Inputs needed from Principia
+### Received inputs (18 December 2026)
 
-- Final questions for both forms in a spreadsheet: question, field type and dropdown options. The seniority question is likely to be included, following Tom's discussion with Nick.
-- Standard lists for dropdowns such as sectors and months.
-- The list layout mock-up (name plus question and answer columns).
-- Names for the reviewer group, and whether anyone needs skills-only access.
-- An administrator to grant the access Pro Drive needs at the start of the build.
-- Any retention rule for staff skills and outside-interest records.
+- Written T&M approval and 11 January 2027 target confirmed by Tom Needham-Bennett.
+- Final 44-question Skills tab (with 18 sectors, 9 regions, and month selectors) and 12-field Conflicts tab in [`../inputs/Skills & conflicts questionnaires.xlsx`](../inputs/Skills%20&%20conflicts%20questionnaires.xlsx).
+
+### Still awaiting from Principia (none block starting the build)
+
+- **Seniority question:** Confirm whether to omit for now or send wording/options.
+- **Service account co-owner(s):** Confirm who at Principia will be co-owner alongside the dedicated service account.
+- **Stale-entry reminder (FR-16):** Confirm whether wanted in v1 or later, and after how many months.
+- **Q12 (`SK-12`) format:** Confirm `Yes / No + details` is fine (unless they want to keep `Would like to learn`).
+- **Principia's Excel pivot workbook:** Needed for Stage 1 CSV refresh check.
+- **Final access group names:** Reviewer group (2 to 3 people) and whether anyone needs Skills-only access (after Stage 1).
+- **Internal retention rule:** Confirm how long staff skills and ended conflict records should be kept.
 
 ### Risks
 
 | Risk | Mitigation |
 | --- | --- |
-| The questionnaire is long and staff take too long to complete it | Test with engagement leads and remove questions after stage 2 |
-| Final question design adds complexity beyond the estimate | Time and materials with milestone check-ins |
-| Licensing assumption does not hold for the final design | Validate against Principia's licences before build |
-| Export does not fit Principia's pivot workbook | Test the export against the workbook during stage 1 |
-| Holiday period delays inputs or testing | 11 January target already allows for this |
+| 44-question skills form feels long and staff drop off | Page `My Skills` across the 9 sections; test with engagement leads in Stage 2 and retire/trim questions in `Skills Questions` |
+| Multi-select cells (`Sectors`, `Regions`, `Months`) do not pivot how Principia expects | Test CSV export directly against their pivot workbook in Stage 1; split into 1 row per option if needed |
+| Dedicated service account requires a paid M365 seat or hits Conditional Access | Check spare Principia licences and CA policies via `m365` before provisioning; confirm cost only if no spare seat exists |
+| 2,200+ rows in `Skills Answers` hits Power Apps 2,000-row delegation cap | Index `UserKey` (single-line text) and filter strictly with `UserKey = Lower(User().Email)`; verify zero delegation warnings |
+| Staff forget to click Export to CSV and accidentally use Export to Excel (`query.iqy`) | Document **Export to CSV** in Stage 1 handover and verify during walkthrough |
 
-### Open questions
+## 13. Build approach and changelog
 
-- Should test users be able to delete entries, given that the October proposal says staff mark interests as ended rather than delete them? Pro Drive recommends deletion only for reviewers.
-- Is the stale-entry reminder (FR-16) wanted in this release, and after how many months?
-- Who at Principia will be co-owner of the service account?
+### Code and CLI-first build approach (Pro Drive internal)
 
-## 13. Actions from the meeting
+Build and verify via code/CLI against Principia's tenant wherever possible, rather than manual portal clicks:
 
-| Action | Owner | Due |
+- Switch via `Switch-M365Connection.ps1 principia` and verify `m365 status` shows `JStock_jit@principia-advisory.com` (see `35-clients/principia-advisory/connections.yaml`, where SharePoint write is already consented on `ProDrive-Ops-CLI`).
+- Use `m365` / Graph / SharePoint REST scripts to audit licences, check service-account CA groups, create security groups, provision the 3 SharePoint lists (with columns, indexes, unique `AnswerKey`, native item-level permissions, custom `Contribute` minus `Delete Items` role, and locked export views), seed the 44 questions, and run automated privacy/non-delete checks.
+- Use Power Platform CLI (`pac`) where supported to check environments, audit connectors/licences, and export the Power Apps canvas app (and any flow) as a versioned solution backup.
+- Use Power Apps Studio UI only for canvas visual layout and formula wiring, then export the package so Refinement stays fast and auditable.
+
+### Requirements changelog
+
+| Version | Date | Summary of changes |
 | --- | --- | --- |
-| Finalise and send questions for both forms | Tom Needham-Bennett and Catherine Greene | 16 or 17 December 2026 |
-| Send the list mock-up spreadsheet | Principia | With the questions |
-| Raise approval ticket and send hourly rate in writing | James Stock | 16 December 2026 |
-| Reply to the automated approval email | Principia | On receipt |
-| Build the solution and give Catherine and Tom test access | James Stock | By 11 January 2027 |
-| Choose stage 2 testers from the engagement leads | Tom Needham-Bennett | By 11 January 2027 |
-
----
-
-## Pro Drive internal engineering notes (reconcile before build)
-
-Not part of the client-facing draft above. Carry these four technical findings from [`../delivery-plan.md`](../delivery-plan.md) and [`decision-principia-registers-v3.md`](./decision-principia-registers-v3.md) into build and Stage 1 review:
-
-1. **Static export mechanism (FR-13 vs non-goal "no live link"):** SharePoint's built-in "Export to Excel" downloads a connected `query.iqy` file that refreshes from live records. Use **Export to CSV** from a locked view (opens cleanly in Excel as a static copy) or a standard-connector flow that writes a static copy. Do not expose `query.iqy` as the reviewer workflow.
-2. **Tall vs wide schema check (§7 vs FR-15):** Inspect Principia's spreadsheet mock-up as soon as it arrives. If the mock-up is wide (one column per question) rather than tall (`Name, Question, Answer, Details, Last updated`), adding or removing questions (FR-15) changes the export headings and breaks fixed pivot-table pastes. Reconcile the schema with Tom and Catherine before building the Skills list and flow.
-3. **Internal user key vs display-only export (FR-14):** Keep `Name` as the only person identifier in the reviewer view and export (no email or company column). Internally, match existing entries using the signed-in user's Entra identity (`Author` / UPN / Object ID in a hidden or non-exported system field) so display-name changes or duplicate names never break FR-04 or FR-11.
-4. **SharePoint permission gap and Edit-without-Delete (FR-09, FR-11):** Keep both lists closed so staff cannot read other rows in the gap before item permissions lock down (create/update via flow or add-only list permission + custom item permission level: Edit without Delete, no Share). Give Catherine and Tom reviewer/owner rights during Stage 1 so they can delete test rows without giving delete rights to the staff role. Confirm every linked flow uses standard connectors only and the canvas app reads `Standard`.
-5. **Code and CLI-first build approach:** Build and verify via code/CLI against the Principia tenant wherever possible, rather than manual portal clicks. Switch via `Switch-M365Connection.ps1 principia` and verify `m365 status` shows `JStock_jit@principia-advisory.com` (see `35-clients/principia-advisory/connections.yaml`, where SharePoint write is already consented on `ProDrive-Ops-CLI`). Script SharePoint lists, columns, locked export views, custom permission levels, security groups, licence audits, and automated privacy/non-delete checks via `m365` / Graph / SharePoint REST, and use Power Platform CLI (`pac`) where supported to inspect/export Power Apps and Power Automate definitions. Fall back to Studio UI only where visual wiring requires it, then export backups so Refinement changes (FR-15) stay fast and repeatable.
+| 0.1 | 16 Dec 2026 | Draft PRD following requirements meeting with Catherine Greene and Tom Needham-Bennett |
+| 1.0 | 18 Dec 2026 | Approved for build after Tom's written sign-off and questionnaire workbook. Switched to 3-list design (`Skills Questions`, `Skills Answers`, `Conflicts of Interest`); updated FR-14 to keep `Principia email` on Conflicts (auto-filled); adopted native SharePoint item-level permissions (`Contribute` minus `Delete Items`) with direct Power Apps patching; added `+ Add another organisation` pattern (FR-08) and filtered `Active Conflicts` vs `All Conflicts` views (FR-09/FR-13); added `Would like to learn` wording, 9-section paging, 2,200-row delegation indexing, and 3 minor typo cleanups. |
