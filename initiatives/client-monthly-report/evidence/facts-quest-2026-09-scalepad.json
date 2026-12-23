@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "2.0",
+  "status": "internal-draft",
+  "accountName": "Quest Fund Placement Ltd",
+  "monthKey": "2026-09",
+  "monthLabel": "September 2026",
+  "monthRule": "resolved-in-month",
+  "vcioName": "Bruce Penson",
+  "vcioEmail": "Bruce.Penson@prodriveit.co.uk",
+  "tiles": {
+    "proactiveTickets": 38,
+    "serviceRequests": 69,
+    "incidentsResolved": 51,
+    "slaPercent": 100.0,
+    "slaEligibleCount": 170,
+    "slaMetCount": 170,
+    "slaMissingCount": 23,
+    "sharepointPercent": null,
+    "sharepointUsedGb": null,
+    "sharepointTotalGb": null,
+    "jobsProjectsCompleted": 5,
+    "alignmentJobs": 3,
+    "cyberIncidents": null,
+    "riskyStaffCount": null,
+    "shadowAiApps": null,
+    "resolvedTicketCount": 193,
+    "unclassifiedHeldOut": 27
+  },
+  "classification": {
+    "order": [
+      "source Alignment Work -> alignmentJobs",
+      "board 04. Jobs -> jobsProjectsCompleted",
+      "source TAM review or category Compliance Audit or board 08. Pre-Sales Queue -> proactiveTickets",
+      "category REQUIRES CLASSIFICATION -> held out of client tiles",
+      "category Security Monitoring, Alert Triage, Alert, or Trusted Location Change -> proactiveTickets",
+      "category Incident Informational Email -> serviceRequests",
+      "category starts with Incident -> incidentsResolved",
+      "remainder -> serviceRequests"
+    ],
+    "heldOutUnclassified": 27,
+    "movedToProactive": {
+      "trustedLocationChange": 15,
+      "securityMonitoring": 13,
+      "alerts": 6,
+      "alertTriage": 3
+    }
+  },
+  "improvements": [
+    "Started onboarding for the Compliant package and Defender Suite.",
+    "Connected MyComplianceOffice to Microsoft Entra for single sign-on.",
+    "Designed a technical solution for your Spain internal whistleblowing channel.",
+    "Completed an electronic discovery case for your organisation.",
+    "Prepared the Cyber Essentials renewal ahead of the March 2027 due date.",
+    "Aligned your firewalls to the Pro Drive best-practice configuration.",
+    "Aligned Mimecast to the Pro Drive best-practice configuration.",
+    "Applied extended warranties to new laptops.",
+    "Completed the technical alignment review for your infrastructure and security."
+  ],
+  "crossClientDelivered": null,
+  "crossClientPlanned": null,
+  "nextAlignmentAuditDate": "2026-10-01",
+  "nextStrategicMeetingDate": null,
+  "sources": {
+    "ticketTiles": "scalepad-api-resolved-in-month",
+    "slaPercent": "scalepad-sla-is_response_in_sla",
+    "improvements": "scalepad-ticket-summary-alignment-and-tam",
+    "sharepointPercent": "omitted-until-inforcer-proven",
+    "cyberIncidents": "omitted-until-huntress-or-category-test",
+    "riskyStaffCount": "omitted-pending-investigation",
+    "shadowAiApps": "omitted-until-inforcer-proven",
+    "crossClient": "omitted-no-september-messages-for-all-clients",
+    "lookingAhead": "upcoming-meetings-tam-2026-10-01",
+    "vcioName": "clients-list",
+    "vcioEmail": "entra-bruce-penson"
+  },
+  "runId": "scalepad-quest-2026-09-resolved-look-good"
+}

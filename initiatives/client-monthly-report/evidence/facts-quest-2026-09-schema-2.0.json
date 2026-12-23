@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "2.0",
+  "accountName": "Quest Fund Placement Ltd",
+  "monthKey": "2026-09",
+  "monthLabel": "September 2026",
+  "monthRule": "time-logged-in-month",
+  "vcioName": null,
+  "vcioEmail": null,
+  "tiles": {
+    "proactiveTickets": 2,
+    "serviceRequests": 23,
+    "incidentsResolved": 4,
+    "slaPercent": 100.0,
+    "sharepointPercent": null,
+    "sharepointUsedGb": null,
+    "sharepointTotalGb": null,
+    "jobsProjectsCompleted": 3,
+    "alignmentJobs": 0,
+    "cyberIncidents": null,
+    "riskyStaffCount": null,
+    "shadowAiApps": null
+  },
+  "improvements": [],
+  "crossClientDelivered": null,
+  "crossClientPlanned": null,
+  "nextAlignmentAuditDate": null,
+  "nextStrategicMeetingDate": null,
+  "sources": {
+    "proactiveTickets": "insights-facts-1.0",
+    "serviceRequests": "insights-facts-1.0",
+    "incidentsResolved": "insights-facts-1.0",
+    "slaPercent": "insights-facts-1.0",
+    "jobsProjectsCompleted": "insights-facts-1.0",
+    "alignmentJobs": "insights-facts-1.0",
+    "sharepointPercent": "omitted-until-proven",
+    "cyberIncidents": "not-collected",
+    "riskyStaffCount": "not-collected",
+    "shadowAiApps": "not-collected"
+  },
+  "runId": "3340b59b8cf84d70",
+  "baseline": "reporting-kpi-automation/tests/output/client-monthly/Quest Fund Placement/2026-09/facts.json"
+}

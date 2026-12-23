@@ -2,7 +2,7 @@
 
 **Initiative:** client-monthly-report  
 **Version:** 0.2 working copy (28 Sep 2026)  
-**Status:** Draft. Ingested from engineering PRD v0.1. Spine choice is unsigned.  
+**Status:** Historical working copy for the Quest layout. Current draft after the Bruce handover is [prd-bruce-monthly-service-report.md](./prd-bruce-monthly-service-report.md). Spine choice is unsigned.  
 **Source:** `Documentation/PRD-Monthly-Client-Service-Report.md` in `2026-01 reporting-kpi-automation` (v0.1, 28 Sep 2026)  
 **Owner:** James Stock (ops). Operator: Bruce Penson (vCIO). TAM: Danny Bray.  
 **Selected solution:** Solution 1 in [solutions v1](../solutions/solutions-quest-value-visibility-v1.md), fenced by [decision-prd-v0.1-spine.md](../decision-prd-v0.1-spine.md)  

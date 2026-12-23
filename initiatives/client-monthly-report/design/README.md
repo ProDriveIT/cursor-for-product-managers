@@ -2,6 +2,10 @@
 
 This folder contains design-related artifacts for the initiative.
 
+**Current UI control (22 Dec 2026):** [design-brief-monthly-service-report.md](./design-brief-monthly-service-report.md)  
+**Locked page (22 Dec 2026):** [monthly-service-report-locked-2026-12-22.html](./monthly-service-report-locked-2026-12-22.html) · [design-lock-2026-12-22.md](./design-lock-2026-12-22.md)  
+**Quest layout brief (28 Sep 2026):** [design-brief-quest-monthly-report.md](./design-brief-quest-monthly-report.md)
+
 ## Contents
 
 - **Design Briefs**: Machine-readable JSON specifications and stakeholder-friendly Markdown summaries

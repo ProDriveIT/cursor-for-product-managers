@@ -1,148 +1,80 @@
 # Client Monthly Report
 
-**Status:** Process live from PRD v0.1 (28 Sep 2026). Option **A** still stands (Bruce 20 Sep). Spine change is unsigned.  
-**Timeline:** One Quest month. Facts match before any drafter. Scale stays gated.  
-**Owner:** James Stock (Head of Operations); operator = Bruce Penson (**vCIO**); TAM = Danny Bray  
-**Pilot:** Quest Fund Placement (`Quest Fund Placement Ltd`)  
-**Stakeholders:** Bruce (vCIO), Danny (TAM), James (ops), Quest economic buyer (reaction test)  
-**1-pager:** [`prd/1-pager-client-monthly-report.md`](./prd/1-pager-client-monthly-report.md) (approved)  
-**Working PRD:** [`prd/prd-monthly-client-service-report.md`](./prd/prd-monthly-client-service-report.md)  
-**Spine decision:** [`decision-prd-v0.1-spine.md`](./decision-prd-v0.1-spine.md) (proposed; canonical path unchanged until signed)  
-**Company context:** [`../../company-level-context/prodrive-context.md`](../../company-level-context/prodrive-context.md)  
-**Prior art:** [`prior-art-github-repos.md`](./prior-art-github-repos.md)  
-**Canonical path (SSOT):** [`canonical-path.md`](./canonical-path.md) · [GitHub-Repos twin](https://github.com/ProDriveIT/GitHub-Repos/blob/main/00%20Meta/Client-Monthly-Report-Canonical-Path.md)  
-**Related engineering:** [GitHub-Repos — reporting-kpi-automation](https://github.com/ProDriveIT/GitHub-Repos/tree/main/10%20Projects/2026-01%20reporting-kpi-automation), [agent-ecosystem-copilot (Reporting Agent)](https://github.com/ProDriveIT/GitHub-Repos/tree/main/10%20Projects/2026-09%20agent-ecosystem-copilot), [archived reporting-client — SUPERSEDED](https://github.com/ProDriveIT/GitHub-Repos/tree/main/90%20Archive/2026-01%20reporting-client)  
-**Related initiative:** [`../eos-operating-dashboard/`](../eos-operating-dashboard/) (EOS Facilitator / EHAN handoff — separate surface)
+**Status:** Design locked again 22 Dec 2026 after the value-story changes. Quest September internal draft. Not for send.  
+**Timeline:** One named client, one closed month. Facts match before any live draft.  
+**Owner:** James Stock (ops). Approver: that client’s **vCIO**.  
+**Pilot (signed 20 Sep):** Quest Fund Placement · TAM Danny Bray  
+**Design source:** [inputs](./inputs/README.md) (Bruce Loop notes + HTML sample)  
+**Working PRD (current draft):** [prd/prd-bruce-monthly-service-report.md](./prd/prd-bruce-monthly-service-report.md)  
+**Key store runbook:** [runbooks/store-scalepad-clientreports-key.md](./runbooks/store-scalepad-clientreports-key.md)  
+**Decision (signed A, 22 Dec):** [decision-bruce-layout-scalepad-2026-12-22.md](./decision-bruce-layout-scalepad-2026-12-22.md)  
+**Prior PRD:** [prd/prd-monthly-client-service-report.md](./prd/prd-monthly-client-service-report.md) (Quest layout, 28 Sep)  
+**1-pager:** [prd/1-pager-client-monthly-report.md](./prd/1-pager-client-monthly-report.md) (approved A, 20 Sep)  
+**Canonical path (still in force):** [canonical-path.md](./canonical-path.md)  
+**Company context:** [../../company-level-context/prodrive-context.md](../../company-level-context/prodrive-context.md)
 
-## Initiative Goal
+This is the existing work-order #2 initiative. It is not a second reporting product. `client-facing-reports` still redirects here.
 
-Make proactive MSP value visible to clients every month via an auto-generated HTML report (emailed and/or client-visible), so that when reactive ticket volume drops, clients still understand what they are paying for.
+## Initiative goal
 
-The report must give a clear, client-facing picture of:
+Send each in-scope client a monthly HTML report that shows the work they paid for, including work they do not feel as tickets. That client’s vCIO approves the draft before send.
 
-- **Proactive work** delivered for them
-- **Initiatives** Pro Drive is pushing on their behalf
-- **Alignment work** (strategy, roadmap, and relationship cadence)
-- **Business updates** and their **vCIO / TAM** meeting outcomes / next steps
+Bruce’s December design is the client page: executive summary, Keeping you running, Moving you forward, Keeping you safe, improvements across the client base, looking ahead.
 
-**Why it matters:** Pro Drive has shifted from reactive break-fix to proactive, strategy-based client management. Reactive tickets and issues have dropped significantly — which is the intended outcome — but clients are starting to ask *"What are we doing? What are we paying for?"* This report is the proof-of-value surface for that model.
+The run must work with no named person signed in. Production must not depend on Bruce’s or James’s ScalePad, Cursor, or Copilot session.
 
-## Current Status
+## Current status
 
-- [x] Prior art inventoried (GitHub-Repos — see [`prior-art-github-repos.md`](./prior-art-github-repos.md))
-- [x] Stalled starts marked **superseded** / DO NOT RESUME (GitHub-Repos hygiene 19-09-2026)
-- [x] Canonical path SSOT published ([`canonical-path.md`](./canonical-path.md))
-- [x] Pilot named: Quest Fund Placement · vCIO Bruce · TAM Danny · ops James
-- [x] 1-pager drafted — [`prd/1-pager-client-monthly-report.md`](./prd/1-pager-client-monthly-report.md)
-- [x] 1-pager signed — option **A** (James 19 Sep, Bruce 20 Sep); scope lock confirmed
-- [x] Engineering PRD v0.1 ingested (28 Sep) — facts.json + Cowork + Quest layout
-- [x] Opportunities, solutions, assumptions v1 written (evidence is thin; no interview snapshots)
-- [x] Working PRD, design brief, parent tasks
-- [ ] James signs the spine decision (A / B / C) **← next**
-- [ ] James answers the nine questions on the working PRD
-- [ ] Sub-tasks (`Go` on the parent list)
-- [ ] Quest facts match a manual count (A2; can kill Phase 1)
-- [ ] User research: Bruce usability session snapshot, then Quest buyer reaction snapshot
-- [ ] Synthesis (`/synthesize-snapshots`) once 3+ snapshots exist
-- [ ] First Quest pilot report shipped *(Bruce-approved draft matching pack)*
-- [x] Design brief — Quest layout, tokens proposed until the August HTML sample is linked
-- [ ] Figma / new prototype — skip; the Quest sample is the layout
-- [ ] Full / multi-client PRD — only if Phase 1 value test passes
+- [x] Prior art and 19 Sep canonical path
+- [x] Quest Phase 1 approved (James 19 Sep, Bruce 20 Sep)
+- [x] Quest-layout PRD, facts contract, ClientMonthlyReports site (Sep)
+- [x] Bruce Loop notes and HTML sample captured (22 Dec)
+- [x] Bruce layout PRD, design brief, assumptions, parent tasks
+- [x] James signs the 22 Dec decision (A) and answers month rule, storage, Keeping you safe, first live client
+- [x] ScalePad vs Autotask match test (assumption B2) — Fail on time logged. Ticket identity holds
+- [x] Month rule changed to resolved-in-month (22 Dec 2026)
+- [x] Quest September ScalePad facts and Bruce-layout internal draft
+- [x] James locks the Quest September design (22 Dec 2026)
+- [x] Incident rule changed so monitoring and unclassified tickets are not counted as incidents
+- [x] Value-story copy applied and design locked again (22 Dec 2026)
+- [x] ClientMonthlyReports lists read; Quest TAM date written; draft placed in Ready for review (23 Dec 2026)
+- [x] Quest September SharePoint demo populate: Clients email, September messages, demo HTML in Ready for review (23 Dec 2026)
+- [x] Unattended service identity test (assumption B3) — Automation managed identity read the vault and ScalePad returned Quest, 23 Dec 2026
+- [x] Unattended Azure job wrote Quest September facts and draft to Ready for review, 23 Dec 2026. Key revoke still deferred
+- [ ] One vCIO-approved live report
+- [ ] Buyer recall test
 
-## Framework path (designed gateways)
+## What changed on 22 Dec
 
-Order follows the Cursor-for-PMs skills plus the initiative-planner. Option **A** forbids interviewing the Quest buyer before the first draft. The kill switch is now the facts match (A2), not a missing HTML pack. CDH v1 is written; interview synthesis still waits on real sessions.
+James handed back the work Bruce had been holding. Bruce’s proof-of-concept is a dark Branding 2026 email HTML. The Loop maps most tiles to ScalePad, storage and Shadow AI to Inforcer, cyber incidents to Huntress, and risky staff to Mimecast.
 
-| # | Gateway | Skill / agent | Status | When it fires |
-|---|---------|---------------|--------|----------------|
-| 0 | Initiative setup | `/setup-initiative` | Done | — |
-| 1 | Prior art + canonical path | (this folder) | Done | — |
-| 2 | 1-pager decision | `/create-one-pager` | **Approved A** | — |
-| 3 | Feasibility test | Assumptions A2 | **Next after the decision** | Quest `facts.json` matches a manual count on 6 fields. Mismatch with no written cause → stop |
-| 4 | Opportunities | `/create-opportunities` | v1 proposed | Review notes #1 and #2 still open for James |
-| 5 | Solutions | `/generate-solutions` | v1 | Human rounds were the 1-pager and PRD v0.1. Top 3 written |
-| 6 | Assumptions + test cards | `/identify-test-assumptions` | v1 | LoFA = buyer recall, facts match, Bruce’s 15-minute review |
-| 7 | Phase 1 PRD | `/create-prd` | Draft | Working copy from PRD v0.1. Nine questions unanswered |
-| 8 | Task breakdown | `/generate-tasks` | Parents only | Reply Go for sub-tasks |
-| 9 | ICE (optional) | `/calculate-ice-score` | Skip | Company rank is already #2; do not re-score the wedge |
-| 10 | Usability test | operator session | After A2 passes | Bruce reviews one draft; James observes; 15 minutes, zero tile edits |
-| 11 | Interview snapshots | `/create-interview-snapshots` | No transcripts | Snapshot the Bruce session; later snapshot the Quest buyer reaction. Do not run option B (buyer interview first) |
-| 12 | Value test | 1-pager LoFA | After first send or walkthrough | Named Quest economic buyer reaction in writing |
-| 13 | Synthesis | `/synthesize-snapshots` | Blocked | After 3–5 snapshots (Bruce, Quest buyer, ideally Danny / a second client later) |
-| 14 | Analytics | `/analyze-metrics` | Not started | Baseline: Quest reactive volume vs pack contents for the pilot month. After send: whether the buyer can name the work |
-| 15 | Design brief | `/create-design-brief` | Draft | Quest layout. Do not redraw; link the August sample before any visual change |
-| 16 | Figma Make | `/generate-figma-prompt` | Optional | Static visual exploration of chrome. Skip if we ship pack HTML as-is |
-| 17 | Working prototype | `/build-prototype` | Optional | Pack HTML *is* the Phase 1 artefact. Use this for Phase 2 narrative + vCIO/TAM meeting footer after Phase 1 exit |
-| 18 | Phase 2 / multi-client PRD | `/create-prd` | Gated | Only if the value test passes. Then tasks again |
+ScalePad MCP is the right tool to **discover and map** those connections. It is the wrong production runner: MCP 2.0 authenticates as a signed-in ScalePad user, and ScalePad’s docs do not establish unattended service-account MCP access. The proposed production path is the ScalePad HTTP API with a dedicated administrator key in Key Vault, Insights as fallback where ScalePad does not match Autotask, one drafter, vCIO approval, human send.
 
-Discovery-researcher and initiative-planner subagents are available at those gates; do not skip the folders they write into.
+Hartley & Shaw figures in the HTML are sample data.
 
-## Folder Structure
+## Folder structure
 
-- **[user-interviews/](./user-interviews/)** - Customer discovery and research
-  - `snapshots/` - Individual interview insights using `/create-interview-snapshots`
-  - `synthesis/` - Cross-interview analysis and patterns
-  - `transcripts/` - Raw interview recordings and notes
-- **[opportunities/](./opportunities/)** - Identified opportunities and pain points
-- **[assumptions/](./assumptions/)** - Assumption logs and test cards from `/identify-test-assumptions`
-- **[solutions/](./solutions/)** - Solution explorations from `/generate-solutions`
-- **[design/](./design/)** - Design briefs and Figma prompts from `/create-design-brief` and `/generate-figma-prompt`
-- **[prototype/](./prototype/)** - Working prototype and companion doc from `/build-prototype`
-- **[product-analytics/](./product-analytics/)** - Data analysis and metrics
-- **[prd/](./prd/)** - Product Requirements Document using `/create-prd`
-- **[tasks/](./tasks/)** - Implementation tasks using `/generate-tasks`
+- **[inputs/](./inputs/)**: Bruce Loop PDF, HTML sample, transcription
+- **[user-interviews/](./user-interviews/)**: discovery snapshots
+- **[opportunities/](./opportunities/)**: Quest value visibility v1
+- **[assumptions/](./assumptions/)**: Quest v1 and Bruce unattended v1
+- **[solutions/](./solutions/)**: Quest v1
+- **[design/](./design/)**: Quest brief (history) and Bruce HTML brief
+- **[prototype/](./prototype/)**: Bruce HTML sample as design control
+- **[prd/](./prd/)**: 1-pager, Quest PRD, Bruce layout PRD
+- **[tasks/](./tasks/)**: parent tasks
+- **[runbooks/](./runbooks/)**: click-by-click ops steps (Key Vault store for the ScalePad key)
 
-## Quick Links
+## Constraints
 
-- [Canonical path (SSOT)](./canonical-path.md)
-- [Spine decision (unsigned)](./decision-prd-v0.1-spine.md)
-- [Prior art (GitHub-Repos)](./prior-art-github-repos.md)
-- [1-pager](./prd/1-pager-client-monthly-report.md)
-- [Working PRD](./prd/prd-monthly-client-service-report.md)
-- [Opportunities v1](./opportunities/opportunities-quest-value-visibility-v1.md)
-- [Solutions v1](./solutions/solutions-quest-value-visibility-v1.md)
-- [Assumptions v1](./assumptions/assumptions-quest-value-visibility-v1.md)
-- [Design brief](./design/design-brief-quest-monthly-report.md)
-- [Parent tasks](./tasks/tasks-monthly-client-service-report.md)
-- [User Research Summary](./user-interviews/synthesis/)
-- [Priority Opportunities](./opportunities/)
-- [Assumptions & Tests](./assumptions/)
-- [Solution Explorations](./solutions/)
-- [Prototype & Companion Doc](./prototype/)
-- [Implementation Tasks](./tasks/)
+- HTML artefact. vCIO approve. Human send. No auto-send.
+- Numbers from a facts file. Models do not count.
+- Do not revive `90 Archive/2026-01 reporting-client`.
+- Do not open a parallel HTML generator.
+- ClientMonthlyReports was read live on 23 Dec 2026. Inventory: [evidence/sharepoint-lists-2026-12-23.md](./evidence/sharepoint-lists-2026-12-23.md).
+- Quest September draft is in Ready for review. It is not approved and not sent.
+- Quest September demo page, filled from the lists, is at [evidence/quest-2026-09-demo.html](./evidence/quest-2026-09-demo.html) and in Ready for review. It is not approved and not sent.
 
-## Notes
+## Next step
 
-### Problem framing (working)
-
-- Success of proactive management looks like *fewer* tickets — which currently reads to some clients as *less* service.
-- The report is not a ticket dump; it is a narrative + evidence of proactive, initiative, and alignment work, plus **vCIO / TAM** cadence and business context.
-
-### What already exists (do not ignore)
-
-1. **Archived value-add generator** — same “background work you can’t see” problem; STOP’d for RTEM focus Aug 2026.
-2. **Insights client packs (WIP-027)** — Autotask-based monthly HTML packs (preventative vs end-user, jobs, alignment).
-3. **Reporting Agent (Sep 2026)** — Copilot draft → **vCIO** approve → send; Phase 2 narrative + meeting footer.
-
-Engineering decisions already locked: HTML artefact, vCIO sign-off, numbers from packs only, no auto-send. Challenge content and pilot choice — not the spine — unless evidence says the spine fails.
-
-### Constraints (from company context + prior art)
-
-- Hosting / tooling: **Azure + Microsoft 365 + Copilot only** (self-hosted in Pro Drive; no third-party tools).
-- Reuse **reporting-kpi-automation** Insights packs; do not rebuild KPI math.
-- Delivery: HTML draft → vCIO approval → email / portal (human-gated).
-
-### Open questions (post approval)
-
-1. Chosen pilot `YYYY-MM` + confirmed Quest `client-pack-*.html` in KPI Insights
-2. Named Quest economic buyer for the reaction test (operator is Bruce; reader may differ)
-3. Path to the **external reports repo** for HTML templates
-4. Whether packs for Quest land in `{AccountSlug}/` or still flat in KPI Insights root
-5. Danny acknowledgement on TAM cadence / Phase 2 meeting inputs (not blocking Phase 1)
-
-### Next step
-
-James marks A, B, or C on [`decision-prd-v0.1-spine.md`](./decision-prd-v0.1-spine.md) and answers the nine questions on the working PRD. Then reply **Go** to expand sub-tasks. Facts for Quest are still the kill switch: if the six fields do not match a manual count, stop.
-
----
-*Created using initiatives template. Use `/setup-initiative` for new initiatives.*
+Open `monthly-service-report-azure.html` in Ready for review. James accepted the September sentences. A person still needs to add the next Quest vCIO date. Improvement bullets on the Azure page are sanitised ticket summaries, not the locked rewrite. Do not send.

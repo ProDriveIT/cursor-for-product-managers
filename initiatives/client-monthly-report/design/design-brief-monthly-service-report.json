@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "version": "1.0",
+    "date": "2026-12-22",
+    "locale": "en-GB",
+    "brand": "Pro Drive",
+    "scope": "bruce-html-sample",
+    "design_system": {
+      "source": "inputs/monthly_service_report_sample.html",
+      "note": "Tokens copied from the sample. Sample client Hartley & Shaw and all figures are fictional."
+    },
+    "sources": [
+      "initiatives/client-monthly-report/inputs/monthly_service_report_sample.html",
+      "initiatives/client-monthly-report/inputs/bruce-loop-notes-2026-12-22.md",
+      "initiatives/client-monthly-report/prd/prd-bruce-monthly-service-report.md"
+    ]
+  },
+  "purpose": {
+    "objective": "One monthly HTML report in Bruce's layout that a client can read and that client's vCIO can approve.",
+    "job": "Show last month's service, safety, and next dates without a ticket dump."
+  },
+  "audience": {
+    "primary": "Client decision-maker reading HTML or PDF",
+    "secondary": "That client's vCIO reviewing the draft",
+    "personas": ["client reader", "vCIO approver"]
+  },
+  "tone": {
+    "attributes": ["plain", "specific", "calm"],
+    "reading_level": "business English, UK"
+  },
+  "brand_voice": {
+    "do": [
+      "Use your for the client's environment",
+      "Show percents in text",
+      "Keep sample section order"
+    ],
+    "dont": [
+      "Name end users or ticket IDs",
+      "Copy sample figures into a live draft",
+      "Restyle per client"
+    ]
+  },
+  "variables": {
+    "color.page": "#000000",
+    "color.container": "#111111",
+    "color.border": "#262626",
+    "color.card": "#1a1a1a",
+    "color.accent": "#B1FF53",
+    "color.ink": "#FFFFFF",
+    "color.body": "#e6e6e6",
+    "color.muted": "#8a8f96",
+    "font.family": "Arial, Helvetica, sans-serif",
+    "layout.width": "600px"
+  },
+  "components": [
+    "header",
+    "executive-summary",
+    "keeping-you-running",
+    "moving-you-forward",
+    "keeping-you-safe",
+    "cross-client-improvements",
+    "looking-ahead",
+    "footer"
+  ]
+}

@@ -2,6 +2,10 @@
 
 This folder contains the product requirements and specifications for this initiative.
 
+**Current draft (22 Dec 2026):** [prd-bruce-monthly-service-report.md](./prd-bruce-monthly-service-report.md)  
+**Quest layout working copy (28 Sep 2026):** [prd-monthly-client-service-report.md](./prd-monthly-client-service-report.md)  
+**Approved 1-pager:** [1-pager-client-monthly-report.md](./1-pager-client-monthly-report.md)
+
 ## 📝 Files to Create
 
 ### [initiative-name]-prd.md

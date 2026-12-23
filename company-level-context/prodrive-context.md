@@ -155,7 +155,8 @@ Other live products (MSP minutes, SPAT, CE Mobile, Archiver, Standardiser, Infor
 ### B. Client monthly reports (order #2)
 
 - **Intent:** Auto-generated HTML monthly report — proactive work, initiatives, alignment, vCIO/TAM updates — so clients understand value when reactive tickets drop
-- **Spine:** Insights packs (`reporting-kpi-automation`) + Reporting Agent (`agent-ecosystem-copilot`); archived `reporting-client` **superseded**
+- **Spine (signed 22 Dec 2026):** Bruce HTML layout; ScalePad API for unattended reads where tiles match Autotask; Insights `facts.json` fallback; one drafter; vCIO approve; human send. Archived `reporting-client` **superseded**. ScalePad MCP is discovery only.
+- **Decision:** [`initiatives/client-monthly-report/decision-bruce-layout-scalepad-2026-12-22.md`](../initiatives/client-monthly-report/decision-bruce-layout-scalepad-2026-12-22.md)
 - **Pilot:** Quest Fund Placement · vCIO Bruce · TAM Danny Bray · ops James
 - **Initiative:** [`initiatives/client-monthly-report/`](../initiatives/client-monthly-report/)
 
