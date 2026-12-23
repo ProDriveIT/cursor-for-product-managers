@@ -1,0 +1,42 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+#
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+#
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    OnStart: |-
+      =Set(varUserEmail, Lower(User().Email));
+      Set(varUserName, User().FullName);
+      Set(varVisibility, "Please note, other than yourself the only other people who will have visibility to your responses are the Operations Director, Tom Needham-Bennett, and the CEO, Clive Garfield.");
+      ClearCollect(colAllQuestions, Sort('Skills Questions', SortOrder, SortOrder.Ascending));
+      ClearCollect(colQuestions, Filter(colAllQuestions, Active));
+      Clear(colSections);
+      ForAll(colQuestions, If(IsBlank(LookUp(colSections, Value = Section)), Collect(colSections, {Value: Section, Seq: CountRows(colSections) + 1})));
+      ClearCollect(colMySkills, Filter('Skills Answers', UserKey = varUserEmail));
+      ClearCollect(colMyConflicts, Filter('Conflicts of Interest', UserKey = varUserEmail));
+      ClearCollect(colReviewers, 'App Reviewers');
+      Set(varIsReviewer, !IsBlank(LookUp(colReviewers, UserKey = varUserEmail)));
+      Set(varSkillsSection, First(colSections).Value);
+      Set(varConflictMode, If(CountRows(Filter(colMyConflicts, Status.Value = "Current")) = 0, "gate", "list"));
+      Set(varEditingConflictId, 0);
+      Set(varShowEnded, false);
+      Set(varReviewShowAll, false);
+      Set(varReviewUserKey, "");
+      Set(varSaveMessage, "");
+      Clear(colDraft);
+      ForAll(
+          colQuestions As q,
+          Collect(
+              colDraft,
+              {
+                  QuestionKey: q.QuestionKey,
+                  Answer: Coalesce(LookUp(colMySkills, QuestionKey = q.QuestionKey).Answer, ""),
+                  Details: Coalesce(LookUp(colMySkills, QuestionKey = q.QuestionKey).Details, "")
+              }
+          )
+      )
+    Theme: =PowerAppsTheme

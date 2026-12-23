@@ -1,0 +1,321 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+#
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+#
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen1:
+    Properties:
+      Fill: =RGBA(244, 247, 248, 1)
+      LoadingSpinnerColor: =RGBA(0, 62, 81, 1)
+      OnVisible: =ClearCollect(colMySkills, Filter('Skills Answers', UserKey = varUserEmail)); ClearCollect(colMyConflicts, Filter('Conflicts of Interest', UserKey = varUserEmail))
+    Children:
+      - recHomeHeader:
+          Control: Rectangle
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =48
+            Fill: =RGBA(0, 62, 81, 1)
+            Visible: =true
+            BorderThickness: =0
+      - lblHomeBrand:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="PRINCIPIA"
+            X: =20
+            Y: =8
+            Width: =160
+            Height: =32
+            Size: =14
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =false
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblHomeTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Skills & Conflicts"
+            X: =188
+            Y: =10
+            Width: =520
+            Height: =28
+            Size: =16
+            Font: =Font.'Georgia'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblHomeUser:
+          Control: Label@2.5.1
+          Properties:
+            Text: =varUserName
+            X: =900
+            Y: =10
+            Width: =430
+            Height: =28
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblHomeIntro:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Update your own records. You only see your entries unless you are one of the named reviewers."
+            X: =24
+            Y: =60
+            Width: =1280
+            Height: =22
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblHomeNotice:
+          Control: Label@2.5.1
+          Properties:
+            Text: =varVisibility
+            X: =24
+            Y: =86
+            Width: =1318
+            Height: =44
+            Size: =11
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(43, 49, 61, 1)
+            Fill: =RGBA(232, 239, 242, 1)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblHomeSkillsUpdated:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              ="Skills last saved: " & If(CountRows(colMySkills) = 0, "Not yet saved", Text(Max(colMySkills, LastUpdated), "dd mmm yyyy hh:mm"))
+            X: =24
+            Y: =140
+            Width: =640
+            Height: =22
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblHomeConflictsUpdated:
+          Control: Label@2.5.1
+          Properties:
+            Text: |-
+              ="Conflicts last saved: " & If(CountRows(colMyConflicts) = 0, "Not yet saved", Text(Max(colMyConflicts, LastUpdated), "dd mmm yyyy hh:mm"))
+            X: =680
+            Y: =140
+            Width: =640
+            Height: =22
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - recCardSkills:
+          Control: Rectangle
+          Properties:
+            X: =24
+            Y: =176
+            Width: =640
+            Height: =168
+            Fill: =RGBA(255, 255, 255, 1)
+            Visible: =true
+            BorderThickness: =0
+      - lblCardSkillsTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="My Skills"
+            X: =40
+            Y: =188
+            Width: =600
+            Height: =28
+            Size: =18
+            Font: =Font.'Georgia'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(0, 62, 81, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblCardSkillsBody:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Answer the skills questions by section. Unanswered questions stay blank until you choose."
+            X: =40
+            Y: =220
+            Width: =600
+            Height: =40
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - btnHomeSkills:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Open My Skills"
+            X: =40
+            Y: =272
+            Width: =180
+            Height: =32
+            OnSelect: |-
+              =ClearCollect(colMySkills, Filter('Skills Answers', UserKey = varUserEmail));
+              Clear(colDraft);
+              ForAll(
+                  colQuestions As q,
+                  Collect(
+                      colDraft,
+                      {
+                          QuestionKey: q.QuestionKey,
+                          Answer: Coalesce(LookUp(colMySkills, QuestionKey = q.QuestionKey).Answer, ""),
+                          Details: Coalesce(LookUp(colMySkills, QuestionKey = q.QuestionKey).Details, "")
+                      }
+                  )
+              );
+              Set(varSkillsSection, Coalesce(varSkillsSection, First(colSections).Value));
+              Set(varSaveMessage, "");
+              Navigate(Screen2, ScreenTransition.None)
+            Fill: =RGBA(233, 28, 41, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 5, 15, 1)
+            PressedFill: =RGBA(0, 5, 15, 1)
+            BorderColor: =RGBA(233, 28, 41, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - recCardConflicts:
+          Control: Rectangle
+          Properties:
+            X: =688
+            Y: =176
+            Width: =654
+            Height: =168
+            Fill: =RGBA(255, 255, 255, 1)
+            Visible: =true
+            BorderThickness: =0
+      - lblCardConflictsTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="My Conflicts of Interest"
+            X: =704
+            Y: =188
+            Width: =620
+            Height: =28
+            Size: =18
+            Font: =Font.'Georgia'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(0, 62, 81, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblCardConflictsBody:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Declare other organisations, or confirm that you have nothing to declare."
+            X: =704
+            Y: =220
+            Width: =620
+            Height: =40
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - btnHomeConflicts:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Open My Conflicts"
+            X: =704
+            Y: =272
+            Width: =200
+            Height: =32
+            OnSelect: |-
+              =ClearCollect(colMyConflicts, Filter('Conflicts of Interest', UserKey = varUserEmail));
+              Set(varEditingConflictId, 0);
+              Set(varConflictMode, If(CountRows(Filter(colMyConflicts, Status.Value = "Current")) = 0, "gate", "list"));
+              Set(varSaveMessage, "");
+              Navigate(Screen3, ScreenTransition.None)
+            Fill: =RGBA(233, 28, 41, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 5, 15, 1)
+            PressedFill: =RGBA(0, 5, 15, 1)
+            BorderColor: =RGBA(233, 28, 41, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnHomeReviewer:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Reviewer View"
+            X: =24
+            Y: =360
+            Width: =180
+            Height: =32
+            OnSelect: =Navigate(Screen4, ScreenTransition.None)
+            Fill: =RGBA(0, 62, 81, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 62, 81, 1)
+            PressedFill: =RGBA(0, 62, 81, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varIsReviewer
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0

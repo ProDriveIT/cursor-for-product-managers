@@ -1,0 +1,139 @@
+{
+  "properties": {
+    "displayName": "Principia FR-17 monthly availability",
+    "state": "Stopped",
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": { "defaultValue": {}, "type": "Object" },
+        "$authentication": { "defaultValue": {}, "type": "SecureObject" }
+      },
+      "triggers": {
+        "Recurrence": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Month",
+            "interval": 1,
+            "timeZone": "GMT Standard Time",
+            "schedule": {
+              "hours": ["09"],
+              "minutes": [0],
+              "monthDays": [1]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Get_Staff_Directory": {
+          "type": "OpenApiConnection",
+          "runAfter": {},
+          "runtimeConfiguration": {
+            "paginationPolicy": { "minimumItemCount": 5000 }
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItems"
+            },
+            "parameters": {
+              "dataset": "https://principiaadv.sharepoint.com/sites/SkillsAndConflicts",
+              "table": "a181f955-9fb0-452b-8b13-402daa4d8699"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Get_Availability_Answers": {
+          "type": "OpenApiConnection",
+          "runAfter": { "Get_Staff_Directory": ["Succeeded"] },
+          "runtimeConfiguration": {
+            "paginationPolicy": { "minimumItemCount": 5000 }
+          },
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline",
+              "operationId": "GetItems"
+            },
+            "parameters": {
+              "dataset": "https://principiaadv.sharepoint.com/sites/SkillsAndConflicts",
+              "table": "6f7e28bd-d8bd-4230-95d8-495a78c32ccf",
+              "$filter": "QuestionKey eq 'SK-42' or QuestionKey eq 'SK-43' or QuestionKey eq 'SK-44'"
+            },
+            "authentication": "@parameters('$authentication')"
+          }
+        },
+        "Apply_to_each_staff": {
+          "type": "Foreach",
+          "runAfter": { "Get_Availability_Answers": ["Succeeded"] },
+          "foreach": "@outputs('Get_Staff_Directory')?['body/value']",
+          "actions": {
+            "Filter_this_person": {
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Get_Availability_Answers')?['body/value']",
+                "where": "@equals(toLower(item()?['UserKey']), toLower(items('Apply_to_each_staff')?['UserKey']))"
+              }
+            },
+            "Filter_SK42": {
+              "type": "Query",
+              "runAfter": { "Filter_this_person": ["Succeeded"] },
+              "inputs": {
+                "from": "@body('Filter_this_person')",
+                "where": "@equals(item()?['QuestionKey'], 'SK-42')"
+              }
+            },
+            "Filter_SK43": {
+              "type": "Query",
+              "runAfter": { "Filter_SK42": ["Succeeded"] },
+              "inputs": {
+                "from": "@body('Filter_this_person')",
+                "where": "@equals(item()?['QuestionKey'], 'SK-43')"
+              }
+            },
+            "Filter_SK44": {
+              "type": "Query",
+              "runAfter": { "Filter_SK43": ["Succeeded"] },
+              "inputs": {
+                "from": "@body('Filter_this_person')",
+                "where": "@equals(item()?['QuestionKey'], 'SK-44')"
+              }
+            },
+            "Send_availability_email": {
+              "type": "OpenApiConnection",
+              "runAfter": { "Filter_SK44": ["Succeeded"] },
+              "inputs": {
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "connectionName": "shared_office365",
+                  "operationId": "SendEmailV2"
+                },
+                "parameters": {
+                  "emailMessage/To": "@items('Apply_to_each_staff')?['PrincipiaEmail']",
+                  "emailMessage/Subject": "Your Principia availability record",
+                  "emailMessage/Body": "<p>Hello @{items('Apply_to_each_staff')?['StaffName']},</p><p>This is your currently recorded availability for Principia.</p><p><strong>Days per week:</strong> @{if(empty(body('Filter_SK42')), 'Not yet recorded', coalesce(first(body('Filter_SK42'))?['Answer'], 'Not yet recorded'))}</p><p><strong>Months available for more:</strong> @{if(empty(body('Filter_SK43')), 'Not yet recorded', coalesce(first(body('Filter_SK43'))?['Answer'], 'Not yet recorded'))}</p><p><strong>Months available for less:</strong> @{if(empty(body('Filter_SK44')), 'Not yet recorded', coalesce(first(body('Filter_SK44'))?['Answer'], 'Not yet recorded'))}</p><p>Open the Principia Skills &amp; Conflicts app and update My Skills if anything has changed. This email does not include booked projects.</p><p><a href=\"https://apps.powerapps.com/play/e/default-4817cf0f-305a-49b9-9457-c74d6d963b44/a/600d8284-3c76-4ef1-8a99-5da7768c3b48\">Open Principia Skills &amp; Conflicts</a></p>",
+                  "emailMessage/Importance": "Normal"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          }
+        }
+      }
+    },
+    "connectionReferences": {
+      "shared_sharepointonline": {
+        "runtimeSource": "embedded",
+        "connection": { "name": "" },
+        "api": { "name": "shared_sharepointonline" }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": { "name": "" },
+        "api": { "name": "shared_office365" }
+      }
+    }
+  },
+  "schemaVersion": "1.0.0.0"
+}

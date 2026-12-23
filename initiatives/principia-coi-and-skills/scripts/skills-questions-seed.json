@@ -1,0 +1,398 @@
+[
+  {
+    "QuestionKey": "SK-01",
+    "Section": "Products & services",
+    "SortOrder": 1,
+    "QuestionText": "Do you have any experience with Principia's Ethical culture Index?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-02",
+    "Section": "Products & services",
+    "SortOrder": 2,
+    "QuestionText": "Do you have any experience with Principia's Ethical culture assessment?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-03",
+    "Section": "Products & services",
+    "SortOrder": 3,
+    "QuestionText": "Do you have any experience with Principia's Ethical reasoning profile?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-04",
+    "Section": "Products & services",
+    "SortOrder": 4,
+    "QuestionText": "Do you have any experience with the Quality Assurance on Principia projects?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-05",
+    "Section": "Products & services",
+    "SortOrder": 5,
+    "QuestionText": "Do you have any experience with individual or small group client coaching with Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-06",
+    "Section": "Products & services",
+    "SortOrder": 6,
+    "QuestionText": "Do you have any experience with Systems reviews at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-07",
+    "Section": "Products & services",
+    "SortOrder": 7,
+    "QuestionText": "Do you have any experience with Quantitative or data analysis at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-08",
+    "Section": "Products & services",
+    "SortOrder": 8,
+    "QuestionText": "Do you have any experience with AI playbooks or ethical AI use at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-09",
+    "Section": "Products & services",
+    "SortOrder": 9,
+    "QuestionText": "Do you have any academic ethics experience, including research or teaching?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-10",
+    "Section": "Products & services",
+    "SortOrder": 10,
+    "QuestionText": "Do you have any practical/ applied ethics experience?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-11",
+    "Section": "Products & services",
+    "SortOrder": 11,
+    "QuestionText": "Please list any other relevant ethics experience",
+    "AnswerType": "Text",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-12",
+    "Section": "Specialist experience",
+    "SortOrder": 12,
+    "QuestionText": "Do you have any other specialist skills or knowledge?",
+    "AnswerType": "YN_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-13",
+    "Section": "Consultancy skills",
+    "SortOrder": 13,
+    "QuestionText": "Do you have experience with Stakeholder or Client management at Principia or elsewhere? This means managing relationships during delivery including leading meetings, presenting outcomes, eliciting opinions, negotiating, guiding decisions, and handling difficult conversations",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-14",
+    "Section": "Consultancy skills",
+    "SortOrder": 14,
+    "QuestionText": "Do you have experience with Workshop Design, Delivery or Facilitation at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-15",
+    "Section": "Consultancy skills",
+    "SortOrder": 15,
+    "QuestionText": "Do you have experience of facilitating workshops with board level stakeholders, including dealing with pushback?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-16",
+    "Section": "Consultancy skills",
+    "SortOrder": 16,
+    "QuestionText": "Do you have experience with corporate strategy, or business analysis?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-17",
+    "Section": "Consultancy skills",
+    "SortOrder": 17,
+    "QuestionText": "Do you have any experience preparing client ready slide decks at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-18",
+    "Section": "Consultancy skills",
+    "SortOrder": 18,
+    "QuestionText": "Do you have experience delivering presentations, at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-19",
+    "Section": "Consultancy skills",
+    "SortOrder": 19,
+    "QuestionText": "Do you have experience writing commercial or client reports and bringing together insights/ analysis at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-20",
+    "Section": "Consultancy skills",
+    "SortOrder": 20,
+    "QuestionText": "Do you have experience setting up and leading interviews or focus groups, at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-21",
+    "Section": "Principia history",
+    "SortOrder": 21,
+    "QuestionText": "Which Principia projects have you previously worked on, and what role did you play?",
+    "AnswerType": "Text",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-22",
+    "Section": "Principia history",
+    "SortOrder": 22,
+    "QuestionText": "Which clients have you worked with at Principia?",
+    "AnswerType": "Text",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-23",
+    "Section": "Sector experience",
+    "SortOrder": 23,
+    "QuestionText": "Which sectors have you worked in",
+    "AnswerType": "MultiSelect",
+    "Options": "Financial Services\nTechnology\nTelecommunications & Media\nHealthcare & Life Sciences\nEnergy\nUtilities\nMaterials & Mining\nIndustrials & Manufacturing\nTransport & Logistics\nConstruction & Infrastructure\nReal Estate & Property\nConsumer Goods & Retail\nHospitality, Travel & Leisure\nAgriculture & Food Production\nProfessional Services\nEducation & Research\nPublic Sector & Government\nNon-Profit & Charity",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-24",
+    "Section": "People leadership & delivery management",
+    "SortOrder": 24,
+    "QuestionText": "Do you have any experience managing people or leading teams, at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-25",
+    "Section": "People leadership & delivery management",
+    "SortOrder": 25,
+    "QuestionText": "Do you have any experience coaching and mentoring colleagues, at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-26",
+    "Section": "People leadership & delivery management",
+    "SortOrder": 26,
+    "QuestionText": "Do you have any experience managing projects, at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-27",
+    "Section": "People leadership & delivery management",
+    "SortOrder": 27,
+    "QuestionText": "Do you have any experience with change management, at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-28",
+    "Section": "People leadership & delivery management",
+    "SortOrder": 28,
+    "QuestionText": "Do you have any experience managing and creating budgets, or with wider resource management, at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-29",
+    "Section": "People leadership & delivery management",
+    "SortOrder": 29,
+    "QuestionText": "Do you have any experience in supporting individuals or dealing with sensitive workplace issues, such as bullying, harassment, sexual harassment or other workplace concerns?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-30",
+    "Section": "Business development",
+    "SortOrder": 30,
+    "QuestionText": "Do you have any experience writing commercial bids and proposals, at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-31",
+    "Section": "Business development",
+    "SortOrder": 31,
+    "QuestionText": "Do you have any experience with sales, including negotiating and closing commercial agreements, at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-32",
+    "Section": "Business development",
+    "SortOrder": 32,
+    "QuestionText": "Do you have any experience with developing leads, at Principia or elsewhere? This includes networking, arranging meetings, and making new contacts",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-33",
+    "Section": "Business development",
+    "SortOrder": 33,
+    "QuestionText": "Do you have any legal or operational experience at Principia or elsewhere?",
+    "AnswerType": "YNW_Details",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-34",
+    "Section": "Qualifications",
+    "SortOrder": 34,
+    "QuestionText": "Please list your highest degree and the discipline it is in",
+    "AnswerType": "Text",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-35",
+    "Section": "Qualifications",
+    "SortOrder": 35,
+    "QuestionText": "Please list any professional memberships",
+    "AnswerType": "Text",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-36",
+    "Section": "Qualifications",
+    "SortOrder": 36,
+    "QuestionText": "Please list any other certifications or qualifications you'd like us to know about",
+    "AnswerType": "Text",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-37",
+    "Section": "Personal",
+    "SortOrder": 37,
+    "QuestionText": "Which languages, other than English, do you speak fluently?",
+    "AnswerType": "Text",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-38",
+    "Section": "Personal",
+    "SortOrder": 38,
+    "QuestionText": "Which geographic location do you usually work from?",
+    "AnswerType": "Text",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-39",
+    "Section": "Personal",
+    "SortOrder": 39,
+    "QuestionText": "Which regions do you have experience working in?",
+    "AnswerType": "MultiSelect",
+    "Options": "United Kingdom & Ireland\nEurope (excluding UK & Ireland)\nNorth America\nLatin America & Caribbean\nMiddle East & North Africa\nSub-Saharan Africa\nSouth Asia- India, Pakistan, Singapore, Thailand etc\nEast Asia- China, Japan, Korea\nOceania",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-40",
+    "Section": "Personal",
+    "SortOrder": 40,
+    "QuestionText": "Do you have any specific access requirements we should be aware of?",
+    "AnswerType": "Text",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-41",
+    "Section": "Personal",
+    "SortOrder": 41,
+    "QuestionText": "Are there any sectors or types of project that you would not want to be considered for?",
+    "AnswerType": "Text",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-42",
+    "Section": "Personal",
+    "SortOrder": 42,
+    "QuestionText": "Nr days per week available for Principia",
+    "AnswerType": "Number_1_5",
+    "Options": "",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-43",
+    "Section": "Personal",
+    "SortOrder": 43,
+    "QuestionText": "Months you can be available for more than this",
+    "AnswerType": "MultiSelect",
+    "Options": "January\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember",
+    "Active": true
+  },
+  {
+    "QuestionKey": "SK-44",
+    "Section": "Personal",
+    "SortOrder": 44,
+    "QuestionText": "Months you are available for less than this",
+    "AnswerType": "MultiSelect",
+    "Options": "January\nFebruary\nMarch\nApril\nMay\nJune\nJuly\nAugust\nSeptember\nOctober\nNovember\nDecember",
+    "Active": true
+  }
+]

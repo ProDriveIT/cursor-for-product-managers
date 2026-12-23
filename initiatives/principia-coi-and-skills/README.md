@@ -1,6 +1,6 @@
 # Principia skills matrix and conflicts of interest register
 
-**Status:** PRD v1.1 approved (18 Dec 2026) · Ready to build  
+**Status:** Canvas app published unshared (22 Dec 2026) · Flows FR-16 and FR-17 created and Off · Next: Test Card 1, then Stage 1  
 **Timeline:** Approved 18 Dec 2026 · Build by **Monday 11 January 2027** · Stage 1 testing from 11 Jan · Stage 2 testing week following  
 **Owner:** James Stock (Head of Operations, Pro Drive)  
 **Client stakeholders:** Tom Needham-Bennett (Director of Operations, operational owner / co-owner / reviewer); Clive Garfield (CEO, co-owner / reviewer); Catherine Greene (Specialist Advisor, Stage 1 tester)  
@@ -33,10 +33,17 @@ This is billable professional services delivery for an existing managed client. 
 - [x] Assumptions updated to v4 with 3 LoFA test cards ([`assumptions-principia-registers-v4.md`](./assumptions/assumptions-principia-registers-v4.md))
 - [x] Phase 2 atomic sub-tasks expanded ([`tasks-skills-matrix-and-coi-register.md`](./tasks/tasks-skills-matrix-and-coi-register.md))
 - [ ] Design brief (`/create-design-brief`) - **Skipped** (18 Dec 2026; prototype + PRD schema cover the 4 canvas screens)
-- [ ] Run Task 0.0 & 2.0: verify `m365` / `pac`, check spare licences & CA, provision 3 SharePoint lists + permissions + seed 44 questions **<- next**
+- [x] Task 2.0 SharePoint slice: private site [Skills and Conflicts](https://principiaadv.sharepoint.com/sites/SkillsAndConflicts), 3 lists, `Contribute - No Delete`, 44 seeded questions, export views (22 Dec 2026). `scripts/Provision-PrincipiaRegisters.ps1` and `scripts/Test-PrincipiaRegisters.ps1` both re-ran clean.
+- [x] Helper lists for the canvas and flows (22 Dec 2026): `Reminder Log`, `Staff Directory`, `App Reviewers`. Staff cannot read `Reminder Log` or `Staff Directory`. Directory rows are synced from the Stage 1 Entra groups.
+- [x] Service-account licence: Microsoft 365 Business Basic at **£64.60 per annum** (James, 22 Dec 2026), assigned to `svc-registers@` the same day.
 - [ ] Confirm 3 tiny follow-ups with Tom (whether seniority question is dropped, FR-16 reminder scope, IT-support wording in visibility notice)
-- [ ] Build Power Apps canvas app (4 screens, 9-section paged `My Skills`) and publish to Teams (by 11 Jan 2027)
-- [ ] Pass Test Card 1 (A1 privacy + non-delete), Standard licence check (A4), and 0 delegation warnings (A8)
+- [x] Power Apps canvas app `Principia Skills & Conflicts` published (22 Dec 2026). Play URL: https://apps.powerapps.com/play/e/default-4817cf0f-305a-49b9-9457-c74d6d963b44/a/600d8284-3c76-4ef1-8a99-5da7768c3b48. Branding follows [principia-advisory.com](https://principia-advisory.com/). Unanswered skills stay blank. Section answered-counts are off. Save/reopen restore was checked on the service account. App is **not** shared with Staff.
+- [x] FR-16 and FR-17 flows created as `svc-registers@` and left **Off**.
+- [x] Store the reset `svc-registers@` password in Bitwarden (James, 22 Dec 2026)
+- [ ] Record the Autotask ticket number
+- [x] Power Platform consent for `ProDrive-Ops-CLI` in Principia (22 Dec 2026). Default environment `Principia Advisory SARL (default) (Upgrade)` has protection level Basic, so it is not a Managed Environment. `pac` remains on Pro Drive.
+- [ ] Pass Test Card 1 (A1 privacy + non-delete), Standard licence check (A4), and 0 delegation warnings (A8) **<- next**
+- [ ] Publish to Teams and share with Reviewers. Do not share with Staff until Stage 1 and 2 pass.
 - [ ] Stage 1 testing with Catherine and Tom + Test Card 2 (A2 CSV pivot workbook refresh + multi-select check)
 - [ ] Stage 2 pilot with 1 to 5 engagement leads + snapshots + Test Card 3 (A3 completion time)
 - [ ] Refinement and rollout to all ~50 staff
@@ -58,7 +65,7 @@ Selected from the 20 skills and 3 subagents in `cursor-for-product-managers` for
 | 8 | Task breakdown | `/generate-tasks` | **Done (Phase 2, 18 Dec)** | Atomic CLI-first build and test sub-tasks ready to execute |
 | 9 | Stage 2 synthesis | `/synthesize-snapshots` | **Later (Mid-Jan)** | After 3 to 5 Stage 2 engagement-lead snapshots exist; drives question trimming in Refinement |
 | 10 | Document polish | `/writing-guide` | **Ongoing** | Apply to client-facing emails, handover notes, and rollout instructions (UK English) |
-| All | Planning orchestration | `/initiative-planner` | **Active (Execution)** | Executing Task 0.0 -> 2.0 -> 4.0 -> 5.0 -> 6.0 |
+| All | Planning orchestration | `/initiative-planner` | **Active (Execution)** | Canvas published unshared and flows Off; next Task 5.0 Test Card 1 |
 
 ### Skills intentionally skipped (and why)
 

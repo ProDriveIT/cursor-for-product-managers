@@ -1,0 +1,386 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+#
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+#
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen4:
+    Properties:
+      Fill: =RGBA(244, 247, 248, 1)
+      LoadingSpinnerColor: =RGBA(0, 62, 81, 1)
+      OnVisible: =false
+    Children:
+      - recReviewHeader:
+          Control: Rectangle
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =48
+            Fill: =RGBA(0, 62, 81, 1)
+            Visible: =true
+            BorderThickness: =0
+      - btnReviewHome:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Home"
+            X: =12
+            Y: =8
+            Width: =80
+            Height: =32
+            OnSelect: =Navigate(Screen1, ScreenTransition.None)
+            Fill: =RGBA(0, 62, 81, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 62, 81, 1)
+            PressedFill: =RGBA(0, 62, 81, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - lblReviewBrand:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="PRINCIPIA"
+            X: =104
+            Y: =8
+            Width: =130
+            Height: =32
+            Size: =13
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =false
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblReviewTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Reviewer View"
+            X: =240
+            Y: =10
+            Width: =400
+            Height: =28
+            Size: =16
+            Font: =Font.'Georgia'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblReviewHint:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Enter the person's Principia email. Staff answers stay filtered to that person."
+            X: =12
+            Y: =56
+            Width: =900
+            Height: =22
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - txtReviewUserKey:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: =varReviewUserKey
+            X: =12
+            Y: =84
+            Width: =400
+            Height: =32
+            HintText: ="name@principia-advisory.com"
+            Mode: =TextMode.SingleLine
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            BorderColor: =RGBA(166, 184, 193, 1)
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnReviewLoad:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Load person"
+            X: =424
+            Y: =84
+            Width: =140
+            Height: =32
+            OnSelect: |-
+              =If(
+                  !varIsReviewer,
+                  Navigate(Screen1, ScreenTransition.None),
+                  If(
+                      IsBlank(Trim(txtReviewUserKey.Text)),
+                      Clear(colReviewSkills);
+                      Clear(colReviewConflicts),
+                      Set(varReviewUserKey, Lower(Trim(txtReviewUserKey.Text)));
+                      ClearCollect(colReviewSkills, Filter('Skills Answers', UserKey = varReviewUserKey));
+                      ClearCollect(colReviewConflicts, Filter('Conflicts of Interest', UserKey = varReviewUserKey))
+                  )
+              )
+            Fill: =RGBA(233, 28, 41, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 5, 15, 1)
+            PressedFill: =RGBA(0, 5, 15, 1)
+            BorderColor: =RGBA(233, 28, 41, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnReviewToggle:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: |-
+              =If(varReviewShowAll, "Conflicts: showing all", "Conflicts: active only")
+            X: =576
+            Y: =84
+            Width: =260
+            Height: =32
+            OnSelect: =Set(varReviewShowAll, !varReviewShowAll)
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(43, 49, 61, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - lblReviewSkills:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Skills"
+            X: =12
+            Y: =128
+            Width: =200
+            Height: =24
+            Size: =14
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(43, 49, 61, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - galReviewSkills:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            Items: =Sort(colReviewSkills, QuestionKey, SortOrder.Ascending)
+            X: =12
+            Y: =156
+            Width: =820
+            Height: =560
+            TemplateSize: =52
+            TemplatePadding: =2
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(166, 184, 193, 1)
+          Children:
+            - lblReviewSkillQ:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.Question
+                  X: =8
+                  Y: =2
+                  Width: =800
+                  Height: =22
+                  Size: =12
+                  Font: =Font.'Lato'
+                  FontWeight: =FontWeight.Semibold
+                  Color: =RGBA(43, 49, 61, 1)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Visible: =true
+                  Wrap: =true
+                  PaddingLeft: =4
+                  PaddingRight: =4
+            - lblReviewSkillA:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.Answer & If(IsBlank(ThisItem.Details), "", " · " & ThisItem.Details)
+                  X: =8
+                  Y: =24
+                  Width: =800
+                  Height: =22
+                  Size: =11
+                  Font: =Font.'Lato'
+                  FontWeight: =FontWeight.Normal
+                  Color: =RGBA(90, 104, 114, 1)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Visible: =true
+                  Wrap: =true
+                  PaddingLeft: =4
+                  PaddingRight: =4
+      - lblReviewConflicts:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Conflicts of interest"
+            X: =856
+            Y: =128
+            Width: =300
+            Height: =24
+            Size: =14
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(43, 49, 61, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - galReviewConflicts:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            Items: =Sort(Filter(colReviewConflicts, varReviewShowAll || Status.Value <> "Ended"), LastUpdated, SortOrder.Descending)
+            X: =856
+            Y: =156
+            Width: =494
+            Height: =360
+            TemplateSize: =52
+            TemplatePadding: =4
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(166, 184, 193, 1)
+          Children:
+            - lblReviewOrg:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.Organisation
+                  X: =8
+                  Y: =2
+                  Width: =470
+                  Height: =22
+                  Size: =12
+                  Font: =Font.'Lato'
+                  FontWeight: =FontWeight.Semibold
+                  Color: =RGBA(43, 49, 61, 1)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Visible: =true
+                  Wrap: =true
+                  PaddingLeft: =4
+                  PaddingRight: =4
+            - lblReviewOrgMeta:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.Status.Value & " · " & Coalesce(ThisItem.Role, "")
+                  X: =8
+                  Y: =24
+                  Width: =470
+                  Height: =22
+                  Size: =11
+                  Font: =Font.'Lato'
+                  FontWeight: =FontWeight.Normal
+                  Color: =RGBA(90, 104, 114, 1)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Visible: =true
+                  Wrap: =true
+                  PaddingLeft: =4
+                  PaddingRight: =4
+      - lblReviewExportNote:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Use Export to CSV (not Export to Excel)"
+            X: =856
+            Y: =572
+            Width: =494
+            Height: =24
+            Size: =13
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(43, 49, 61, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - btnExportSkills:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Export - Skills"
+            X: =856
+            Y: =604
+            Width: =150
+            Height: =36
+            OnSelect: =Launch("https://principiaadv.sharepoint.com/sites/SkillsAndConflicts/Lists/Skills%20Answers/Export%20%20Skills.aspx")
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(43, 49, 61, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnExportActive:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Active Conflicts"
+            X: =1016
+            Y: =604
+            Width: =160
+            Height: =36
+            OnSelect: =Launch("https://principiaadv.sharepoint.com/sites/SkillsAndConflicts/Lists/Conflicts%20of%20Interest/Export%20%20Active%20Conflicts.aspx")
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(43, 49, 61, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnExportAll:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="All Conflicts"
+            X: =1186
+            Y: =604
+            Width: =150
+            Height: =36
+            OnSelect: =Launch("https://principiaadv.sharepoint.com/sites/SkillsAndConflicts/Lists/Conflicts%20of%20Interest/Export%20%20All%20Conflicts.aspx")
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(43, 49, 61, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0

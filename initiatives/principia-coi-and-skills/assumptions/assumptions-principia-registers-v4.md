@@ -79,12 +79,17 @@
 
 ## Results and decisions
 
-- Pending live tenant checks (A4, A6) and build. Record pass/fail outcomes here as each gate runs.
+- 22 Dec 2026: Principia had no spare paid M365 seat. James confirmed the dedicated service-account licence is **Microsoft 365 Business Basic at £64.60 per annum**. Staff stay on existing Premium or F3 seats. The seat was purchased and assigned to `svc-registers@principia-advisory.com` (`O365_BUSINESS_ESSENTIALS`, mailbox present).
+- 22 Dec 2026: Private communication site `https://principiaadv.sharepoint.com/sites/SkillsAndConflicts` is live (language 1033). Three lists, `Contribute - No Delete`, item-level security on Skills Answers and Conflicts of Interest, and 44 seeded questions passed `Test-PrincipiaRegisters.ps1`. SharePoint refuses unique `AnswerKey` values on a list with `ReadSecurity=2` / `WriteSecurity=2`, so duplicate prevention sits in the canvas app Patch-by-`AnswerKey` path and in Test Card 1 re-save.
+- 22 Dec 2026: James added PowerApps Service and Azure Resource Manager on `ProDrive-Ops-CLI` and granted Principia admin consent. `m365 pp environment list --asAdmin` now works. Default environment protection level is Basic.
+- 22 Dec 2026: Flows and the canvas app will not use the Microsoft Entra ID connector. It is Standard, but it asks for directory write consent and Microsoft documents MFA Conditional Access as a known break. `Staff Directory` and `App Reviewers` are synced from the Entra groups by the provision script. FR-16 still watches `Skills Answers` only until Tom confirms Conflicts.
+- 22 Dec 2026: Canvas app `Principia Skills & Conflicts` (`600d8284-3c76-4ef1-8a99-5da7768c3b48`) published unshared. Owner reopen restored saved skills and a conflict organisation, then accepted an edit. FR-16 and FR-17 remain Off. Test Card 1 still needs the two staff test accounts.
 
 ## Next steps
 
-- [ ] Run tenant licence check and service-account CA check via `m365` (gates A4 and A6).
-- [ ] Verify zero delegation warnings and unique `AnswerKey` enforcement (gate A8).
+- [x] Run tenant licence check and service-account CA check via `m365` (gates A4 and A6). Done 22 Dec 2026.
+- [x] Confirm Principia's default Power Platform environment is not a Managed Environment (gate A4). Done 22 Dec 2026: default environment protection level Basic.
+- [ ] Verify zero delegation warnings (gate A8) and that a re-save Patches the existing `AnswerKey` row.
 - [ ] Run Test Card 1 (A1) before granting Stage 1 access on 11 January 2027.
 - [ ] Run Test Card 2 (A2) with Catherine and Tom in Stage 1 (including multi-select pivot check).
 - [ ] Run Test Card 3 (A3) with Stage 2 engagement leads and capture snapshots.

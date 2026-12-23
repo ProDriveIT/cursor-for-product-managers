@@ -1,0 +1,646 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+#
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+#
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen2:
+    Properties:
+      Fill: =RGBA(244, 247, 248, 1)
+      LoadingSpinnerColor: =RGBA(0, 62, 81, 1)
+      OnVisible: |-
+        =ClearCollect(colMySkills, Filter('Skills Answers', UserKey = varUserEmail));
+        Clear(colDraft);
+        ForAll(
+            colQuestions As q,
+            Collect(
+                colDraft,
+                {
+                    QuestionKey: q.QuestionKey,
+                    Answer: Coalesce(LookUp(colMySkills, QuestionKey = q.QuestionKey).Answer, ""),
+                    Details: Coalesce(LookUp(colMySkills, QuestionKey = q.QuestionKey).Details, "")
+                }
+            )
+        );
+        Set(varSkillsSection, Coalesce(varSkillsSection, First(colSections).Value));
+        Set(varSaveMessage, "")
+    Children:
+      - recSkillsHeader:
+          Control: Rectangle
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =48
+            Fill: =RGBA(0, 62, 81, 1)
+            Visible: =true
+            BorderThickness: =0
+      - btnSkillsHome:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Home"
+            X: =12
+            Y: =8
+            Width: =80
+            Height: =32
+            OnSelect: =Navigate(Screen1, ScreenTransition.None)
+            Fill: =RGBA(0, 62, 81, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 62, 81, 1)
+            PressedFill: =RGBA(0, 62, 81, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - lblSkillsBrand:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="PRINCIPIA"
+            X: =104
+            Y: =8
+            Width: =130
+            Height: =32
+            Size: =13
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =false
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblSkillsTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="My Skills"
+            X: =240
+            Y: =10
+            Width: =400
+            Height: =28
+            Size: =16
+            Font: =Font.'Georgia'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblSkillsNotice:
+          Control: Label@2.5.1
+          Properties:
+            Text: =varVisibility
+            X: =12
+            Y: =56
+            Width: =1342
+            Height: =40
+            Size: =11
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(43, 49, 61, 1)
+            Fill: =RGBA(232, 239, 242, 1)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblSkillsSaved:
+          Control: Label@2.5.1
+          Properties:
+            Text: =varSaveMessage
+            X: =12
+            Y: =100
+            Width: =900
+            Height: =20
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(0, 62, 81, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =!IsBlank(varSaveMessage)
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - galSections:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            Items: =colSections
+            X: =12
+            Y: =124
+            Width: =310
+            Height: =596
+            TemplateSize: =36
+            TemplatePadding: =2
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(166, 184, 193, 1)
+          Children:
+            - btnSection:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: =ThisItem.Value
+                  X: =0
+                  Y: =0
+                  Width: =Parent.TemplateWidth
+                  Height: =32
+                  OnSelect: =Set(varSkillsSection, ThisItem.Value)
+                  Fill: =If(ThisItem.Value = varSkillsSection, RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  Color: =If(ThisItem.Value = varSkillsSection, RGBA(255, 255, 255, 1), RGBA(43, 49, 61, 1))
+                  HoverFill: =If(ThisItem.Value = varSkillsSection, RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  PressedFill: =If(ThisItem.Value = varSkillsSection, RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  BorderColor: =If(ThisItem.Value = varSkillsSection, RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  Font: =Font.'Lato'
+                  Size: =11
+                  Visible: =true
+                  DisplayMode: =DisplayMode.Edit
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+      - lblSkillsSectionTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: =varSkillsSection
+            X: =334
+            Y: =124
+            Width: =700
+            Height: =24
+            Size: =16
+            Font: =Font.'Georgia'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(0, 62, 81, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - galQuestions:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            Items: =Sort(Filter(colQuestions, Section = varSkillsSection), SortOrder, SortOrder.Ascending)
+            X: =334
+            Y: =152
+            Width: =1020
+            Height: =568
+            TemplateSize: =128
+            TemplatePadding: =4
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(166, 184, 193, 1)
+          Children:
+            - lblQuestionText:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.QuestionText
+                  X: =8
+                  Y: =2
+                  Width: =1010
+                  Height: =32
+                  Size: =12
+                  Font: =Font.'Lato'
+                  FontWeight: =FontWeight.Semibold
+                  Color: =RGBA(43, 49, 61, 1)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Visible: =true
+                  Wrap: =true
+                  PaddingLeft: =4
+                  PaddingRight: =4
+            - btnYnwYes:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: ="Yes"
+                  X: =8
+                  Y: =36
+                  Width: =88
+                  Height: =28
+                  OnSelect: |-
+                    =Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Answer: "Yes"})
+                  Fill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Yes", RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  Color: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Yes", RGBA(255, 255, 255, 1), RGBA(43, 49, 61, 1))
+                  HoverFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Yes", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  PressedFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Yes", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  BorderColor: =RGBA(166, 184, 193, 1)
+                  Font: =Font.'Lato'
+                  Size: =11
+                  Visible: =ThisItem.AnswerType.Value = "YNW_Details"
+                  DisplayMode: =DisplayMode.Edit
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+            - btnYnwNo:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: ="No"
+                  X: =104
+                  Y: =36
+                  Width: =88
+                  Height: =28
+                  OnSelect: |-
+                    =Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Answer: "No"})
+                  Fill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "No", RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  Color: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "No", RGBA(255, 255, 255, 1), RGBA(43, 49, 61, 1))
+                  HoverFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "No", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  PressedFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "No", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  BorderColor: =RGBA(166, 184, 193, 1)
+                  Font: =Font.'Lato'
+                  Size: =11
+                  Visible: =ThisItem.AnswerType.Value = "YNW_Details"
+                  DisplayMode: =DisplayMode.Edit
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+            - btnYnwLearn:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: ="Would like to learn"
+                  X: =200
+                  Y: =36
+                  Width: =168
+                  Height: =28
+                  OnSelect: |-
+                    =Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Answer: "Would like to learn"})
+                  Fill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Would like to learn", RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  Color: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Would like to learn", RGBA(255, 255, 255, 1), RGBA(43, 49, 61, 1))
+                  HoverFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Would like to learn", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  PressedFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Would like to learn", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  BorderColor: =RGBA(166, 184, 193, 1)
+                  Font: =Font.'Lato'
+                  Size: =11
+                  Visible: =ThisItem.AnswerType.Value = "YNW_Details"
+                  DisplayMode: =DisplayMode.Edit
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+            - btnYnYes:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: ="Yes"
+                  X: =8
+                  Y: =36
+                  Width: =88
+                  Height: =28
+                  OnSelect: |-
+                    =Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Answer: "Yes"})
+                  Fill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Yes", RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  Color: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Yes", RGBA(255, 255, 255, 1), RGBA(43, 49, 61, 1))
+                  HoverFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Yes", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  PressedFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Yes", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  BorderColor: =RGBA(166, 184, 193, 1)
+                  Font: =Font.'Lato'
+                  Size: =11
+                  Visible: =ThisItem.AnswerType.Value = "YN_Details"
+                  DisplayMode: =DisplayMode.Edit
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+            - btnYnNo:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: ="No"
+                  X: =104
+                  Y: =36
+                  Width: =88
+                  Height: =28
+                  OnSelect: |-
+                    =Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Answer: "No"})
+                  Fill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "No", RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  Color: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "No", RGBA(255, 255, 255, 1), RGBA(43, 49, 61, 1))
+                  HoverFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "No", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  PressedFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "No", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  BorderColor: =RGBA(166, 184, 193, 1)
+                  Font: =Font.'Lato'
+                  Size: =11
+                  Visible: =ThisItem.AnswerType.Value = "YN_Details"
+                  DisplayMode: =DisplayMode.Edit
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+            - btnScore1:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: ="1"
+                  X: =8
+                  Y: =36
+                  Width: =44
+                  Height: =28
+                  OnSelect: |-
+                    =Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Answer: "1"})
+                  Fill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "1", RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  Color: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "1", RGBA(255, 255, 255, 1), RGBA(43, 49, 61, 1))
+                  HoverFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "1", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  PressedFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "1", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  BorderColor: =RGBA(166, 184, 193, 1)
+                  Font: =Font.'Lato'
+                  Size: =11
+                  Visible: =ThisItem.AnswerType.Value = "Number_1_5"
+                  DisplayMode: =DisplayMode.Edit
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+            - btnScore2:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: ="2"
+                  X: =56
+                  Y: =36
+                  Width: =44
+                  Height: =28
+                  OnSelect: |-
+                    =Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Answer: "2"})
+                  Fill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "2", RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  Color: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "2", RGBA(255, 255, 255, 1), RGBA(43, 49, 61, 1))
+                  HoverFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "2", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  PressedFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "2", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  BorderColor: =RGBA(166, 184, 193, 1)
+                  Font: =Font.'Lato'
+                  Size: =11
+                  Visible: =ThisItem.AnswerType.Value = "Number_1_5"
+                  DisplayMode: =DisplayMode.Edit
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+            - btnScore3:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: ="3"
+                  X: =104
+                  Y: =36
+                  Width: =44
+                  Height: =28
+                  OnSelect: |-
+                    =Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Answer: "3"})
+                  Fill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "3", RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  Color: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "3", RGBA(255, 255, 255, 1), RGBA(43, 49, 61, 1))
+                  HoverFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "3", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  PressedFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "3", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  BorderColor: =RGBA(166, 184, 193, 1)
+                  Font: =Font.'Lato'
+                  Size: =11
+                  Visible: =ThisItem.AnswerType.Value = "Number_1_5"
+                  DisplayMode: =DisplayMode.Edit
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+            - btnScore4:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: ="4"
+                  X: =152
+                  Y: =36
+                  Width: =44
+                  Height: =28
+                  OnSelect: |-
+                    =Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Answer: "4"})
+                  Fill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "4", RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  Color: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "4", RGBA(255, 255, 255, 1), RGBA(43, 49, 61, 1))
+                  HoverFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "4", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  PressedFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "4", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  BorderColor: =RGBA(166, 184, 193, 1)
+                  Font: =Font.'Lato'
+                  Size: =11
+                  Visible: =ThisItem.AnswerType.Value = "Number_1_5"
+                  DisplayMode: =DisplayMode.Edit
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+            - btnScore5:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: ="5"
+                  X: =200
+                  Y: =36
+                  Width: =44
+                  Height: =28
+                  OnSelect: |-
+                    =Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Answer: "5"})
+                  Fill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "5", RGBA(0, 62, 81, 1), RGBA(255, 255, 255, 1))
+                  Color: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "5", RGBA(255, 255, 255, 1), RGBA(43, 49, 61, 1))
+                  HoverFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "5", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  PressedFill: =If(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "5", RGBA(0, 62, 81, 1), RGBA(232, 239, 242, 1))
+                  BorderColor: =RGBA(166, 184, 193, 1)
+                  Font: =Font.'Lato'
+                  Size: =11
+                  Visible: =ThisItem.AnswerType.Value = "Number_1_5"
+                  DisplayMode: =DisplayMode.Edit
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+            - lblMultiSaved:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =If(IsBlank(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer), "None selected", LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer)
+                  X: =8
+                  Y: =34
+                  Width: =1000
+                  Height: =20
+                  Size: =11
+                  Font: =Font.'Lato'
+                  FontWeight: =FontWeight.Normal
+                  Color: =RGBA(90, 104, 114, 1)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Visible: =ThisItem.AnswerType.Value = "MultiSelect"
+                  Wrap: =true
+                  PaddingLeft: =4
+                  PaddingRight: =4
+            - cmbMulti:
+                Control: ModernCombobox@1.0.0
+                Properties:
+                  Items: |-
+                    =Filter(ForAll(Split(Coalesce(ThisItem.Options, ""), Char(10)) As opt, {Value: Trim(opt.Value)}), !IsBlank(Value))
+                  ItemDisplayText: =ThisItem.Value
+                  X: =8
+                  Y: =56
+                  Width: =520
+                  Height: =32
+                  Visible: =ThisItem.AnswerType.Value = "MultiSelect"
+                  Font: =Font.'Lato'
+                  Size: =12
+                  SelectMultiple: =true
+                  IsSearchable: =true
+                  Appearance: =Appearance.Outline
+                  DefaultSelectedItems: |-
+                    =Filter(ForAll(Split(Coalesce(ThisItem.Options, ""), Char(10)) As opt, {Value: Trim(opt.Value)}), Value in ForAll(Split(Coalesce(LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer, ""), "; ") As part, Trim(part.Value)))
+                  OnChange: |-
+                    =If(!IsBlank(Concat(Self.SelectedItems, Value, "; ")), Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Answer: Concat(Self.SelectedItems, Value, "; ")}))
+            - txtAnswer:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  Default: =LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer
+                  X: =8
+                  Y: =36
+                  Width: =1010
+                  Height: =52
+                  HintText: ="Type your answer"
+                  Mode: =TextMode.MultiLine
+                  Font: =Font.'Lato'
+                  Size: =12
+                  Visible: =ThisItem.AnswerType.Value = "Text"
+                  BorderColor: =RGBA(166, 184, 193, 1)
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  OnChange: |-
+                    =Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Answer: Self.Text})
+            - txtDetails:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  Default: =LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Details
+                  X: =8
+                  Y: =72
+                  Width: =1010
+                  Height: =48
+                  HintText: ="If yes, please give brief details"
+                  Mode: =TextMode.MultiLine
+                  Font: =Font.'Lato'
+                  Size: =12
+                  Visible: =(ThisItem.AnswerType.Value = "YNW_Details" || ThisItem.AnswerType.Value = "YN_Details") && LookUp(colDraft, QuestionKey = ThisItem.QuestionKey).Answer = "Yes"
+                  BorderColor: =RGBA(166, 184, 193, 1)
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  OnChange: |-
+                    =Patch(colDraft, LookUp(colDraft, QuestionKey = ThisItem.QuestionKey), {Details: Self.Text})
+      - btnSkillsPrev:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Previous section"
+            X: =334
+            Y: =728
+            Width: =150
+            Height: =32
+            OnSelect: |-
+              =With(
+                  {pos: LookUp(colSections, Value = varSkillsSection).Seq},
+                  If(pos > 1, Set(varSkillsSection, LookUp(colSections, Seq = pos - 1).Value))
+              )
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(43, 49, 61, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnSkillsNext:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Next section"
+            X: =496
+            Y: =728
+            Width: =140
+            Height: =32
+            OnSelect: |-
+              =With(
+                  {pos: LookUp(colSections, Value = varSkillsSection).Seq},
+                  If(pos < CountRows(colSections), Set(varSkillsSection, LookUp(colSections, Seq = pos + 1).Value))
+              )
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(43, 49, 61, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnSkillsSave:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Save skills"
+            X: =648
+            Y: =728
+            Width: =140
+            Height: =32
+            OnSelect: |-
+              =ForAll(
+                  colQuestions As q,
+                  With(
+                      {
+                          rec: LookUp(colMySkills, QuestionKey = q.QuestionKey),
+                          draftAnswer: LookUp(colDraft, QuestionKey = q.QuestionKey).Answer,
+                          draftDetails: LookUp(colDraft, QuestionKey = q.QuestionKey).Details,
+                          existing: LookUp(colMySkills, AnswerKey = varUserEmail & "|" & q.QuestionKey)
+                      },
+                      If(
+                          !IsBlank(draftAnswer) || !IsBlank(rec),
+                          If(
+                              IsBlank(existing),
+                              Patch(
+                                  'Skills Answers',
+                                  Defaults('Skills Answers'),
+                                  {
+                                      AnswerKey: varUserEmail & "|" & q.QuestionKey,
+                                      UserKey: varUserEmail,
+                                      StaffName: varUserName,
+                                      QuestionKey: q.QuestionKey,
+                                      Section: q.Section,
+                                      Question: q.QuestionText,
+                                      Answer: draftAnswer,
+                                      Details: If(draftAnswer = "Yes", draftDetails, Blank()),
+                                      LastUpdated: Now()
+                                  }
+                              ),
+                              Patch(
+                                  'Skills Answers',
+                                  existing,
+                                  {
+                                      StaffName: varUserName,
+                                      Section: q.Section,
+                                      Question: q.QuestionText,
+                                      Answer: draftAnswer,
+                                      Details: If(draftAnswer = "Yes", draftDetails, Blank()),
+                                      LastUpdated: Now()
+                                  }
+                              )
+                          )
+                      )
+                  )
+              );
+              If(
+                  !IsEmpty(Errors('Skills Answers')),
+                  Notify("Skills could not be saved. Check your answers and try again.", NotificationType.Error),
+                  ClearCollect(colMySkills, Filter('Skills Answers', UserKey = varUserEmail));
+                  Set(varSaveMessage, "Saved. Your previous answers were updated.");
+                  Notify("Skills saved.", NotificationType.Success)
+              )
+            Fill: =RGBA(233, 28, 41, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 5, 15, 1)
+            PressedFill: =RGBA(0, 5, 15, 1)
+            BorderColor: =RGBA(233, 28, 41, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0

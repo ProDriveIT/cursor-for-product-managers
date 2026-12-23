@@ -1,0 +1,957 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+#
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+#
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Screen3:
+    Properties:
+      Fill: =RGBA(244, 247, 248, 1)
+      LoadingSpinnerColor: =RGBA(0, 62, 81, 1)
+      OnVisible: |-
+        =ClearCollect(colMyConflicts, Filter('Conflicts of Interest', UserKey = varUserEmail));
+        Set(varEditingConflictId, 0);
+        Set(varConflictMode, If(CountRows(Filter(colMyConflicts, Status.Value = "Current")) = 0, "gate", "list"));
+        Set(varSaveMessage, "")
+    Children:
+      - recConflictsHeader:
+          Control: Rectangle
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =48
+            Fill: =RGBA(0, 62, 81, 1)
+            Visible: =true
+            BorderThickness: =0
+      - btnConflictsHome:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Home"
+            X: =12
+            Y: =8
+            Width: =80
+            Height: =32
+            OnSelect: =Navigate(Screen1, ScreenTransition.None)
+            Fill: =RGBA(0, 62, 81, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 62, 81, 1)
+            PressedFill: =RGBA(0, 62, 81, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =true
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - lblConflictsBrand:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="PRINCIPIA"
+            X: =104
+            Y: =8
+            Width: =130
+            Height: =32
+            Size: =13
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =false
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblConflictsTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="My Conflicts of Interest"
+            X: =240
+            Y: =10
+            Width: =600
+            Height: =28
+            Size: =16
+            Font: =Font.'Georgia'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblConflictsNotice:
+          Control: Label@2.5.1
+          Properties:
+            Text: =varVisibility
+            X: =12
+            Y: =56
+            Width: =1342
+            Height: =40
+            Size: =11
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(43, 49, 61, 1)
+            Fill: =RGBA(232, 239, 242, 1)
+            Visible: =true
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblConflictsSaved:
+          Control: Label@2.5.1
+          Properties:
+            Text: =varSaveMessage
+            X: =12
+            Y: =100
+            Width: =1000
+            Height: =20
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(0, 62, 81, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =!IsBlank(varSaveMessage)
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblGateQuestion:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Do you work for any other organisations, either on a paid or pro bono basis?"
+            X: =32
+            Y: =148
+            Width: =1200
+            Height: =36
+            Size: =16
+            Font: =Font.'Georgia'
+            FontWeight: =FontWeight.Normal
+            Color: =RGBA(0, 62, 81, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "gate"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - btnGateNo:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="No, nothing to declare"
+            X: =32
+            Y: =196
+            Width: =220
+            Height: =32
+            OnSelect: |-
+              =With(
+                  {
+                      existing: LookUp(colMyConflicts, Status.Value = "Nothing to declare")
+                  },
+                  If(
+                      CountRows(Filter(colMyConflicts, Status.Value = "Current")) > 0,
+                      Notify("Nothing to declare is only available when you have no current organisation.", NotificationType.Warning),
+                      If(
+                          IsBlank(existing),
+                          Patch(
+                              'Conflicts of Interest',
+                              Defaults('Conflicts of Interest'),
+                              {
+                                  Organisation: "Nothing to declare",
+                                  UserKey: varUserEmail,
+                                  StaffName: varUserName,
+                                  'Principia email': varUserEmail,
+                                  Status: {Value: "Nothing to declare"},
+                                  LastUpdated: Now()
+                              }
+                          ),
+                          Patch(
+                              'Conflicts of Interest',
+                              existing,
+                              {
+                                  Organisation: "Nothing to declare",
+                                  StaffName: varUserName,
+                                  'Principia email': varUserEmail,
+                                  Status: {Value: "Nothing to declare"},
+                                  LastUpdated: Now()
+                              }
+                          )
+                      );
+                      ClearCollect(colMyConflicts, Filter('Conflicts of Interest', UserKey = varUserEmail));
+                      Set(varConflictMode, "gate");
+                      Set(varSaveMessage, "Saved. Nothing to declare was recorded.");
+                      Notify("Nothing to declare saved.", NotificationType.Success)
+                  )
+              )
+            Fill: =RGBA(233, 28, 41, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 5, 15, 1)
+            PressedFill: =RGBA(0, 5, 15, 1)
+            BorderColor: =RGBA(233, 28, 41, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "gate"
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnGateYes:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Yes, add an organisation"
+            X: =264
+            Y: =196
+            Width: =220
+            Height: =32
+            OnSelect: =Set(varEditingConflictId, 0); Set(varConflictMode, "form")
+            Fill: =RGBA(233, 28, 41, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 5, 15, 1)
+            PressedFill: =RGBA(0, 5, 15, 1)
+            BorderColor: =RGBA(233, 28, 41, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "gate"
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnToggleEnded:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: =If(varShowEnded, "Hide ended", "Show ended")
+            X: =32
+            Y: =128
+            Width: =140
+            Height: =32
+            OnSelect: =Set(varShowEnded, !varShowEnded)
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(43, 49, 61, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "list"
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnAddOrg:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="+ Add another organisation"
+            X: =184
+            Y: =128
+            Width: =220
+            Height: =32
+            OnSelect: =Set(varEditingConflictId, 0); Set(varConflictMode, "form")
+            Fill: =RGBA(233, 28, 41, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 5, 15, 1)
+            PressedFill: =RGBA(0, 5, 15, 1)
+            BorderColor: =RGBA(233, 28, 41, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "list"
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - galConflicts:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            Items: =Sort(Filter(colMyConflicts, varShowEnded || Status.Value <> "Ended"), LastUpdated, SortOrder.Descending)
+            X: =32
+            Y: =168
+            Width: =1300
+            Height: =560
+            TemplateSize: =64
+            TemplatePadding: =6
+            Visible: =varConflictMode = "list"
+            Fill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(166, 184, 193, 1)
+          Children:
+            - lblConflictOrg:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =ThisItem.Organisation
+                  X: =12
+                  Y: =8
+                  Width: =700
+                  Height: =28
+                  Size: =16
+                  Font: =Font.'Lato'
+                  FontWeight: =FontWeight.Semibold
+                  Color: =RGBA(43, 49, 61, 1)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Visible: =true
+                  Wrap: =true
+                  PaddingLeft: =4
+                  PaddingRight: =4
+            - lblConflictMeta:
+                Control: Label@2.5.1
+                Properties:
+                  Text: =Coalesce(ThisItem.Role, "") & " · " & ThisItem.Status.Value & " · " & Text(ThisItem.LastUpdated, "dd mmm yyyy")
+                  X: =12
+                  Y: =40
+                  Width: =800
+                  Height: =28
+                  Size: =13
+                  Font: =Font.'Lato'
+                  FontWeight: =FontWeight.Normal
+                  Color: =RGBA(90, 104, 114, 1)
+                  Fill: =RGBA(0, 0, 0, 0)
+                  Visible: =true
+                  Wrap: =true
+                  PaddingLeft: =4
+                  PaddingRight: =4
+            - btnEditConflict:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Text: ="Update"
+                  X: =1080
+                  Y: =20
+                  Width: =120
+                  Height: =40
+                  OnSelect: =Set(varEditingConflictId, ThisItem.ID); Set(varConflictMode, "form")
+                  Fill: =RGBA(233, 28, 41, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(0, 5, 15, 1)
+                  PressedFill: =RGBA(0, 5, 15, 1)
+                  BorderColor: =RGBA(233, 28, 41, 1)
+                  Font: =Font.'Lato'
+                  Size: =12
+                  Visible: =ThisItem.Status.Value <> "Nothing to declare"
+                  DisplayMode: =DisplayMode.Edit
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+      - lblFormTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: =If(varEditingConflictId = 0, "Add organisation", "Update organisation")
+            X: =32
+            Y: =128
+            Width: =600
+            Height: =28
+            Size: =14
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(43, 49, 61, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "form"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblOrganisation:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Organisation"
+            X: =32
+            Y: =216
+            Width: =200
+            Height: =24
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "form"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - txtOrganisation:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: =If(varEditingConflictId = 0, "", LookUp(colMyConflicts, ID = varEditingConflictId).Organisation)
+            X: =32
+            Y: =240
+            Width: =420
+            Height: =40
+            HintText: =
+            Mode: =TextMode.SingleLine
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "form"
+            BorderColor: =RGBA(166, 184, 193, 1)
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - lblOrgType:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Type of organisation"
+            X: =472
+            Y: =216
+            Width: =240
+            Height: =24
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "form"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - txtOrgType:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: =If(varEditingConflictId = 0, "", LookUp(colMyConflicts, ID = varEditingConflictId).'Type of organisation')
+            X: =472
+            Y: =240
+            Width: =420
+            Height: =40
+            HintText: =
+            Mode: =TextMode.SingleLine
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "form"
+            BorderColor: =RGBA(166, 184, 193, 1)
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - lblRole:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Role"
+            X: =912
+            Y: =216
+            Width: =200
+            Height: =24
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "form"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - txtRole:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: =If(varEditingConflictId = 0, "", LookUp(colMyConflicts, ID = varEditingConflictId).Role)
+            X: =912
+            Y: =240
+            Width: =420
+            Height: =40
+            HintText: =
+            Mode: =TextMode.SingleLine
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "form"
+            BorderColor: =RGBA(166, 184, 193, 1)
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - lblBegan:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Date work began"
+            X: =32
+            Y: =292
+            Width: =200
+            Height: =24
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "form"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - dtpBegan:
+          Control: Classic/DatePicker@2.6.0
+          Properties:
+            DefaultDate: =If(varEditingConflictId = 0, Today(), LookUp(colMyConflicts, ID = varEditingConflictId).'Date work began')
+            X: =32
+            Y: =316
+            Width: =200
+            Height: =40
+            Visible: =varConflictMode = "form"
+            Font: =Font.'Lato'
+            Size: =12
+            BorderColor: =RGBA(166, 184, 193, 1)
+      - lblDuration:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Expected duration"
+            X: =252
+            Y: =292
+            Width: =200
+            Height: =24
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "form"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - txtDuration:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: =If(varEditingConflictId = 0, "", LookUp(colMyConflicts, ID = varEditingConflictId).'Expected duration')
+            X: =252
+            Y: =316
+            Width: =240
+            Height: =40
+            HintText: =
+            Mode: =TextMode.SingleLine
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "form"
+            BorderColor: =RGBA(166, 184, 193, 1)
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - lblPeople:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="People in common"
+            X: =32
+            Y: =368
+            Width: =240
+            Height: =24
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "form"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - cmbPeople:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            Items: =["Yes", "No", "Don't know"]
+            X: =32
+            Y: =392
+            Width: =240
+            Height: =40
+            Visible: =varConflictMode = "form"
+            Font: =Font.'Lato'
+            Size: =12
+            BorderColor: =RGBA(166, 184, 193, 1)
+            Default: =If(varEditingConflictId = 0, "Don't know", LookUp(colMyConflicts, ID = varEditingConflictId).PeopleInCommon.Value)
+      - txtPeopleDetails:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: =If(varEditingConflictId = 0, "", LookUp(colMyConflicts, ID = varEditingConflictId).PeopleInCommonDetails)
+            X: =288
+            Y: =392
+            Width: =640
+            Height: =40
+            HintText: ="Details if yes"
+            Mode: =TextMode.SingleLine
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "form" && cmbPeople.Selected.Value = "Yes"
+            BorderColor: =RGBA(166, 184, 193, 1)
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - lblSubject:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Subject overlap"
+            X: =32
+            Y: =444
+            Width: =240
+            Height: =24
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "form"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - cmbSubject:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            Items: =["Yes", "No", "Don't know"]
+            X: =32
+            Y: =468
+            Width: =240
+            Height: =40
+            Visible: =varConflictMode = "form"
+            Font: =Font.'Lato'
+            Size: =12
+            BorderColor: =RGBA(166, 184, 193, 1)
+            Default: =If(varEditingConflictId = 0, "Don't know", LookUp(colMyConflicts, ID = varEditingConflictId).SubjectOverlap.Value)
+      - txtSubjectDetails:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: =If(varEditingConflictId = 0, "", LookUp(colMyConflicts, ID = varEditingConflictId).SubjectOverlapDetails)
+            X: =288
+            Y: =468
+            Width: =640
+            Height: =40
+            HintText: ="Details if yes"
+            Mode: =TextMode.SingleLine
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "form" && cmbSubject.Selected.Value = "Yes"
+            BorderColor: =RGBA(166, 184, 193, 1)
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - lblClients:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Clients in common"
+            X: =32
+            Y: =520
+            Width: =240
+            Height: =24
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "form"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - cmbClients:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            Items: =["Yes", "No", "Don't know"]
+            X: =32
+            Y: =544
+            Width: =240
+            Height: =40
+            Visible: =varConflictMode = "form"
+            Font: =Font.'Lato'
+            Size: =12
+            BorderColor: =RGBA(166, 184, 193, 1)
+            Default: =If(varEditingConflictId = 0, "Don't know", LookUp(colMyConflicts, ID = varEditingConflictId).ClientsInCommon.Value)
+      - txtClientsDetails:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: =If(varEditingConflictId = 0, "", LookUp(colMyConflicts, ID = varEditingConflictId).ClientsInCommonDetails)
+            X: =288
+            Y: =544
+            Width: =640
+            Height: =40
+            HintText: ="Details if yes"
+            Mode: =TextMode.SingleLine
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "form" && cmbClients.Selected.Value = "Yes"
+            BorderColor: =RGBA(166, 184, 193, 1)
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - lblOther:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Other conflict"
+            X: =32
+            Y: =596
+            Width: =240
+            Height: =24
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "form"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - cmbOther:
+          Control: Classic/DropDown@2.3.1
+          Properties:
+            Items: =["Yes", "No", "Don't know"]
+            X: =32
+            Y: =620
+            Width: =240
+            Height: =40
+            Visible: =varConflictMode = "form"
+            Font: =Font.'Lato'
+            Size: =12
+            BorderColor: =RGBA(166, 184, 193, 1)
+            Default: =If(varEditingConflictId = 0, "Don't know", LookUp(colMyConflicts, ID = varEditingConflictId).OtherConflict.Value)
+      - txtOtherDetails:
+          Control: Classic/TextInput@2.3.2
+          Properties:
+            Default: =If(varEditingConflictId = 0, "", LookUp(colMyConflicts, ID = varEditingConflictId).OtherConflictDetails)
+            X: =288
+            Y: =620
+            Width: =640
+            Height: =40
+            HintText: ="Details if yes"
+            Mode: =TextMode.SingleLine
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "form" && cmbOther.Selected.Value = "Yes"
+            BorderColor: =RGBA(166, 184, 193, 1)
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnSaveConflict:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Save organisation"
+            X: =32
+            Y: =684
+            Width: =200
+            Height: =44
+            OnSelect: |-
+              =If(
+                  IsBlank(Trim(txtOrganisation.Text)),
+                  Notify("Enter the organisation name.", NotificationType.Error),
+                  With(
+                      {
+                          rec: If(varEditingConflictId = 0, Blank(), LookUp(colMyConflicts, ID = varEditingConflictId))
+                      },
+                      If(
+                          IsBlank(rec),
+                          Patch(
+                              'Conflicts of Interest',
+                              Defaults('Conflicts of Interest'),
+                              {
+                                  Organisation: Trim(txtOrganisation.Text),
+                                  UserKey: varUserEmail,
+                                  StaffName: varUserName,
+                                  'Principia email': varUserEmail,
+                                  Status: {Value: "Current"},
+                                  'Type of organisation': txtOrgType.Text,
+                                  Role: txtRole.Text,
+                                  'Date work began': dtpBegan.SelectedDate,
+                                  'Expected duration': txtDuration.Text,
+                                  PeopleInCommon: {Value: Coalesce(cmbPeople.Selected.Value, "Don't know")},
+                                  PeopleInCommonDetails: If(cmbPeople.Selected.Value = "Yes", txtPeopleDetails.Text, Blank()),
+                                  SubjectOverlap: {Value: Coalesce(cmbSubject.Selected.Value, "Don't know")},
+                                  SubjectOverlapDetails: If(cmbSubject.Selected.Value = "Yes", txtSubjectDetails.Text, Blank()),
+                                  ClientsInCommon: {Value: Coalesce(cmbClients.Selected.Value, "Don't know")},
+                                  ClientsInCommonDetails: If(cmbClients.Selected.Value = "Yes", txtClientsDetails.Text, Blank()),
+                                  OtherConflict: {Value: Coalesce(cmbOther.Selected.Value, "Don't know")},
+                                  OtherConflictDetails: If(cmbOther.Selected.Value = "Yes", txtOtherDetails.Text, Blank()),
+                                  LastUpdated: Now()
+                              }
+                          ),
+                          Patch(
+                              'Conflicts of Interest',
+                              rec,
+                              {
+                                  Organisation: Trim(txtOrganisation.Text),
+                                  StaffName: varUserName,
+                                  'Principia email': varUserEmail,
+                                  Status: {Value: Coalesce(rec.Status.Value, "Current")},
+                                  'Type of organisation': txtOrgType.Text,
+                                  Role: txtRole.Text,
+                                  'Date work began': dtpBegan.SelectedDate,
+                                  'Expected duration': txtDuration.Text,
+                                  PeopleInCommon: {Value: Coalesce(cmbPeople.Selected.Value, "Don't know")},
+                                  PeopleInCommonDetails: If(cmbPeople.Selected.Value = "Yes", txtPeopleDetails.Text, Blank()),
+                                  SubjectOverlap: {Value: Coalesce(cmbSubject.Selected.Value, "Don't know")},
+                                  SubjectOverlapDetails: If(cmbSubject.Selected.Value = "Yes", txtSubjectDetails.Text, Blank()),
+                                  ClientsInCommon: {Value: Coalesce(cmbClients.Selected.Value, "Don't know")},
+                                  ClientsInCommonDetails: If(cmbClients.Selected.Value = "Yes", txtClientsDetails.Text, Blank()),
+                                  OtherConflict: {Value: Coalesce(cmbOther.Selected.Value, "Don't know")},
+                                  OtherConflictDetails: If(cmbOther.Selected.Value = "Yes", txtOtherDetails.Text, Blank()),
+                                  LastUpdated: Now()
+                              }
+                          )
+                      );
+                      ForAll(
+                          Filter(colMyConflicts, Status.Value = "Nothing to declare"),
+                          Patch('Conflicts of Interest', ThisRecord, {Status: {Value: "Ended"}, 'Date ended': Today(), LastUpdated: Now()})
+                      );
+                      If(
+                          !IsEmpty(Errors('Conflicts of Interest')),
+                          Notify("The organisation could not be saved.", NotificationType.Error),
+                          ClearCollect(colMyConflicts, Filter('Conflicts of Interest', UserKey = varUserEmail));
+                          Set(varEditingConflictId, 0);
+                          Set(varConflictMode, "list");
+                          Set(varSaveMessage, "Saved. The organisation record was updated.");
+                          Notify("Organisation saved.", NotificationType.Success)
+                      )
+                  )
+              )
+            Fill: =RGBA(233, 28, 41, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 5, 15, 1)
+            PressedFill: =RGBA(0, 5, 15, 1)
+            BorderColor: =RGBA(233, 28, 41, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "form"
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnCancelConflict:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Cancel"
+            X: =248
+            Y: =684
+            Width: =140
+            Height: =44
+            OnSelect: =Set(varEditingConflictId, 0); Set(varConflictMode, If(CountRows(Filter(colMyConflicts, Status.Value = "Current")) = 0, "gate", "list"))
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(43, 49, 61, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "form"
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnMarkEnded:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Mark as Ended"
+            X: =404
+            Y: =684
+            Width: =180
+            Height: =44
+            OnSelect: =Set(varConflictMode, "end")
+            Fill: =RGBA(0, 62, 81, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 62, 81, 1)
+            PressedFill: =RGBA(0, 62, 81, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "form" && varEditingConflictId <> 0 && LookUp(colMyConflicts, ID = varEditingConflictId).Status.Value = "Current"
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - lblEndTitle:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Mark this organisation as ended. The record stays in the register."
+            X: =32
+            Y: =200
+            Width: =900
+            Height: =36
+            Size: =18
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(43, 49, 61, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "end"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - lblEndDate:
+          Control: Label@2.5.1
+          Properties:
+            Text: ="Date ended (optional)"
+            X: =32
+            Y: =252
+            Width: =240
+            Height: =24
+            Size: =12
+            Font: =Font.'Lato'
+            FontWeight: =FontWeight.Semibold
+            Color: =RGBA(90, 104, 114, 1)
+            Fill: =RGBA(0, 0, 0, 0)
+            Visible: =varConflictMode = "end"
+            Wrap: =true
+            PaddingLeft: =4
+            PaddingRight: =4
+      - dtpEnded:
+          Control: Classic/DatePicker@2.6.0
+          Properties:
+            DefaultDate: =Today()
+            X: =32
+            Y: =280
+            Width: =200
+            Height: =40
+            Visible: =varConflictMode = "end"
+            Font: =Font.'Lato'
+            Size: =12
+            BorderColor: =RGBA(166, 184, 193, 1)
+      - btnConfirmEnded:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Confirm ended"
+            X: =32
+            Y: =344
+            Width: =180
+            Height: =44
+            OnSelect: |-
+              =If(
+                  varEditingConflictId = 0,
+                  Notify("Open a current organisation before marking it ended.", NotificationType.Warning),
+                  Patch(
+                      'Conflicts of Interest',
+                      LookUp(colMyConflicts, ID = varEditingConflictId),
+                      {
+                          Status: {Value: "Ended"},
+                          'Date ended': Coalesce(dtpEnded.SelectedDate, Today()),
+                          LastUpdated: Now()
+                      }
+                  );
+                  ClearCollect(colMyConflicts, Filter('Conflicts of Interest', UserKey = varUserEmail));
+                  Set(varEditingConflictId, 0);
+                  Set(varConflictMode, If(CountRows(Filter(colMyConflicts, Status.Value = "Current")) = 0, "gate", "list"));
+                  Notify("Organisation marked as ended.", NotificationType.Success)
+              )
+            Fill: =RGBA(233, 28, 41, 1)
+            Color: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(0, 5, 15, 1)
+            PressedFill: =RGBA(0, 5, 15, 1)
+            BorderColor: =RGBA(233, 28, 41, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "end"
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+      - btnCancelEnded:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Text: ="Cancel"
+            X: =228
+            Y: =344
+            Width: =140
+            Height: =44
+            OnSelect: =Set(varConflictMode, "form")
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(43, 49, 61, 1)
+            HoverFill: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(255, 255, 255, 1)
+            BorderColor: =RGBA(0, 62, 81, 1)
+            Font: =Font.'Lato'
+            Size: =12
+            Visible: =varConflictMode = "end"
+            DisplayMode: =DisplayMode.Edit
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
